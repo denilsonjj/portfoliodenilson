@@ -1,320 +1,130 @@
 import { SeoHead } from "@/components/seo/SeoHead";
-import { Container } from "@/components/ui/container";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { siteContent } from "@/data/siteContent";
 import { trackEvent } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
-import logo from "../assets/logo.webp";
-import { motion, useReducedMotion } from "framer-motion";
+import { whatsappWithMessage } from "@/lib/whatsapp";
 import {
   ArrowRight,
+  ArrowUpRight,
   BarChart3,
-  BriefcaseBusiness,
-  CheckCircle2,
-  FileSpreadsheet,
   Github,
   Globe2,
-  Home,
   Instagram,
+  LayoutGrid,
   Mail,
+  MapPin,
   MessageCircle,
-  PackageCheck,
-  Sparkles,
+  Workflow,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import logo from "../assets/logo.webp";
 
-type BioLink = {
-  label: string;
-  description: string;
-  href: string;
-  icon: typeof MessageCircle;
-  primary?: boolean;
-  external?: boolean;
-  event: string;
-};
-
-const whatsappUrl =
-  "https://wa.me/5581973319128?text=Olá! Vim pela bio e quero conversar sobre um projeto.";
-
-const bioLinks: BioLink[] = [
-  {
-    label: "Pedir orçamento no WhatsApp",
-    description: "Conversa direta para entender seu projeto.",
-    href: whatsappUrl,
-    icon: MessageCircle,
-    primary: true,
-    external: true,
-    event: "bio_whatsapp_click",
-  },
-  {
-    label: "Ver pacotes de serviços",
-    description: "Landing pages, planilhas, sistemas e automações.",
-    href: "/servicos",
-    icon: PackageCheck,
-    event: "bio_services_click",
-  },
-  {
-    label: "Conhecer como trabalho",
-    description: "Veja as etapas do início até a entrega.",
-    href: "/#metodologia",
-    icon: BriefcaseBusiness,
-    event: "bio_process_click",
-  },
-];
-
-const quickOffers = [
-  {
-    title: "Landing pages",
-    price: "a partir de R$ 399",
-    href: "/servicos#catalogo",
-    icon: Globe2,
-  },
-  {
-    title: "Planilhas inteligentes",
-    price: "a partir de R$ 250",
-    href: "/servicos#catalogo",
-    icon: FileSpreadsheet,
-  },
-  {
-    title: "Sistemas e lojas",
-    price: "Solicitar orçamento",
-    href: "/servicos#catalogo",
-    icon: BriefcaseBusiness,
-  },
-  {
-    title: "Dashboards e automações",
-    price: "Solicitar orçamento",
-    href: "/servicos#catalogo",
-    icon: BarChart3,
-  },
+const topics = [
+  { id: "sistemas", label: "Sistemas sob medida", subject: "um sistema sob medida", icon: LayoutGrid },
+  { id: "sites", label: "Sites e lojas virtuais", subject: "um site ou uma loja virtual", icon: Globe2 },
+  { id: "dashboards", label: "Dashboards", subject: "um dashboard para acompanhar indicadores", icon: BarChart3 },
+  { id: "automacoes", label: "Automações", subject: "uma automação para minha empresa", icon: Workflow },
 ];
 
 const socialLinks = [
-  {
-    label: "Instagram",
-    href: siteContent.seo.instagram,
-    icon: Instagram,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/denilsonjj",
-    icon: Github,
-  },
-  {
-    label: "E-mail",
-    href: `mailto:${siteContent.contact.channels.email}`,
-    icon: Mail,
-  },
+  { label: "Instagram", href: siteContent.seo.instagram, icon: Instagram },
+  { label: "GitHub", href: "https://github.com/denilsonjj", icon: Github },
+  { label: "E-mail", href: `mailto:${siteContent.contact.channels.email}`, icon: Mail },
 ];
+
+const contactUrl = whatsappWithMessage("Olá, Denilson! Vim pelo link da bio e gostaria de conversar sobre um projeto.");
 
 export const bioSeo = {
   title: "Denilson Junior | Desenvolvedor web e analista de dados",
-  description: "Conheça os serviços, projetos, perfis profissionais e canais de contato de Denilson Junior, desenvolvedor web e analista de dados na Grande Recife.",
+  description: "Fale com Denilson Junior pelo WhatsApp sobre sistemas sob medida, sites, dashboards e automação. Atendimento na Grande Recife e online.",
 };
 
-const BioPage = () => {
-  const reduceMotion = useReducedMotion();
+const BioPage = () => (
+  <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,#123045_0%,#08121e_42%,#06080d_80%)] px-4 py-6 text-white sm:px-6 sm:py-12">
+    <SeoHead {...bioSeo} canonicalPath="/bio" />
+    <div className="mx-auto max-w-[40rem]">
+      <section aria-labelledby="bio-title" className="rounded-2xl border border-cyan-100/20 bg-[#0a1421]/95 p-5 shadow-[0_24px_64px_-38px_#000] sm:p-8">
+        <div className="flex items-center gap-4">
+          <img src={logo} alt="" width={64} height={64} className="size-16 shrink-0 rounded-xl border border-cyan-100/25 object-contain" />
+          <div className="min-w-0">
+            <h1 id="bio-title" className="font-heading text-[clamp(1.5rem,6vw,2.5rem)] font-semibold leading-tight tracking-tight text-white">
+              {siteContent.brand.name}
+            </h1>
+            <p className="mt-1 text-sm leading-snug text-slate-300">Desenvolvedor web e analista de dados</p>
+          </div>
+        </div>
 
-  return (
-    <div className="min-h-screen overflow-x-hidden bg-[#06080d] text-white">
-      <SeoHead {...bioSeo} canonicalPath="/bio" />
+        <p className="mt-4 text-[0.95rem] leading-relaxed text-slate-200">
+          Desenvolvo sistemas sob medida, sites, dashboards e automações para empresas.
+        </p>
+        <p className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <MapPin size={16} className="mt-px shrink-0 text-cyan-200" aria-hidden="true" />
+          <span>Grande Recife · Atendimento online em todo o Brasil</span>
+        </p>
 
-      <main className="relative min-h-screen overflow-hidden py-6 sm:py-8">
-        <div className="hero-flow absolute inset-0" />
-        <div className="hero-mesh absolute inset-0 opacity-30" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(circle_at_50%_0%,rgba(151,247,255,0.18),transparent_58%)]" />
+        <GradientButton asChild size="large" className="mt-5 min-h-14 w-full justify-between gap-3 rounded-lg px-4 text-base">
+          <a
+            href={contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("bio_whatsapp_click", { source: "bio" })}
+          >
+            <MessageCircle size={21} className="shrink-0" aria-hidden="true" />
+            <span className="flex-1 text-left">Falar no WhatsApp</span>
+            <ArrowUpRight size={19} className="shrink-0" aria-hidden="true" />
+          </a>
+        </GradientButton>
+      </section>
 
-        <Container className="relative z-10">
-          <header className="mx-auto flex max-w-5xl items-center justify-between gap-4">
-            <Link to="/" className="text-left transition-opacity hover:opacity-85" aria-label="Ir para a página inicial">
-              <p className="font-heading text-lg font-semibold text-white">{siteContent.brand.name}</p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-slate-400">Links oficiais</p>
-            </Link>
+      <section aria-labelledby="bio-topics-title" className="mt-6 sm:mt-8">
+        <h2 id="bio-topics-title" className="font-heading text-lg font-semibold text-white sm:text-xl">Fale sobre o que você precisa</h2>
+        <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
+          {topics.map(({ id, label, subject, icon: Icon }) => (
+            <li key={id}>
+              <a
+                className="group flex h-full min-h-16 items-center gap-2 rounded-lg border border-slate-600/65 bg-[#0d1927] px-2.5 py-2.5 text-sm font-semibold leading-snug text-white transition-colors duration-300 hover:border-cyan-200/60 hover:bg-[#14293a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 sm:gap-3 sm:px-4"
+                href={whatsappWithMessage(`Olá, Denilson! Vim pelo link da bio e quero conversar sobre ${subject}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${label} no WhatsApp`}
+                onClick={() => trackEvent("bio_whatsapp_click", { source: "bio_topic", service: id })}
+              >
+                <Icon size={18} className="shrink-0 text-cyan-200" aria-hidden="true" />
+                <span className="min-w-0 flex-1">{label}</span>
+                <ArrowUpRight size={14} className="hidden shrink-0 text-slate-300 sm:block" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-            <Link
-              to="/"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/10 bg-[#0d1522]/84 text-slate-200 transition hover:border-cyan-200/35 hover:text-cyan-100"
-              aria-label="Voltar para o site"
-            >
-              <Home size={17} />
-            </Link>
-          </header>
+      <nav aria-label="Projetos, pacotes e avaliações" className="mt-6 flex flex-wrap gap-x-5 border-t border-slate-700/80 pt-2 text-sm font-semibold sm:mt-8">
+        <a className="inline-flex min-h-11 items-center gap-1.5 text-cyan-100 underline-offset-4 hover:underline" href="/#cases" onClick={() => trackEvent("bio_projects_click", { source: "bio" })}>
+          Ver projetos <ArrowRight size={15} aria-hidden="true" />
+        </a>
+        <a className="inline-flex min-h-11 items-center gap-1.5 text-cyan-100 underline-offset-4 hover:underline" href="/servicos#catalogo" onClick={() => trackEvent("bio_services_click", { source: "bio" })}>
+          Ver pacotes e preços <ArrowRight size={15} aria-hidden="true" />
+        </a>
+        <a className="inline-flex min-h-11 items-center gap-1.5 text-cyan-100 underline-offset-4 hover:underline" href={siteContent.testimonial.profileUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("bio_reviews_click", { source: "bio" })}>
+          Avaliações no 99Freelas <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </nav>
 
-          <section className="mx-auto grid max-w-5xl gap-5 pb-10 pt-8 md:pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="form-card relative overflow-hidden p-5 sm:p-7"
-            >
-              <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-cyan-200/16 blur-[90px]" />
-              <div className="relative">
-                <div className="flex items-center gap-4">
-                  <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-[0.7rem] border border-cyan-200/28 bg-cyan-200/10 shadow-[0_0_36px_-18px_rgba(151,247,255,0.95)]">
-                    <span className="font-heading text-2xl font-semibold text-cyan-100"> <img style={{borderRadius:'10px', objectFit:'cover'}} src={logo} alt="Denilson Junior" width={64} height={64} className="h-full w-full object-contain" /></span>
-                    <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border border-cyan-100/70 bg-cyan-200" />
-                  </div>
-                  <div>
-                    <span className="section-badge">DESENVOLVEDOR WEB E ANALISTA DE DADOS</span>
-                    <h1 className="mt-3 font-heading text-3xl font-semibold leading-tight text-white sm:text-4xl">
-                      Soluções digitais para vender, controlar e decidir melhor.
-                    </h1>
-                  </div>
-                </div>
-
-                <p className="muted-copy mt-5 text-sm leading-relaxed sm:text-base">
-                  Crio landing pages, sistemas, planilhas, dashboards e automações para transformar operação solta em
-                  execução com clareza.
-                </p>
-
-                <div className="mt-6 grid grid-cols-3 gap-2">
-                  {[
-                    ["50+", "Projetos"],
-                    ["30+", "Avaliações"],
-                    ["24h", "Retorno"],
-                  ].map(([value, label]) => (
-                    <div key={label} className="rounded-sm border border-white/10 bg-[#08111d]/82 p-3 text-center">
-                      <p className="font-heading text-lg font-semibold text-cyan-100">{value}</p>
-                      <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-slate-500">{label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-6 space-y-3">
-                  {bioLinks.map((item) => {
-                    const Icon = item.icon;
-                    const content = (
-                      <>
-                        <span
-                          className={cn(
-                            "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border",
-                            item.primary
-                              ? "border-slate-950/10 bg-slate-950/10 text-slate-950"
-                              : "border-cyan-200/20 bg-cyan-200/10 text-cyan-100",
-                          )}
-                        >
-                          <Icon size={18} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-heading text-base font-semibold">{item.label}</span>
-                          <span className={cn("mt-1 block text-xs leading-relaxed", item.primary ? "text-slate-950/70" : "text-slate-400")}>
-                            {item.description}
-                          </span>
-                        </span>
-                        <ArrowRight size={17} className="shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-                      </>
-                    );
-                    const className = cn(
-                      "group flex min-h-[74px] w-full items-center gap-3 rounded-[0.55rem] border px-4 py-3 text-left transition-all duration-300",
-                      item.primary
-                        ? "border-cyan-200/55 bg-cyan-200 text-slate-950 shadow-[0_0_34px_-18px_rgba(151,247,255,0.95)] hover:bg-cyan-100"
-                        : "border-white/10 bg-[#0b1422]/78 text-slate-100 hover:border-cyan-200/35 hover:bg-[#101a2a]",
-                    );
-
-                    if (item.external) {
-                      return (
-                        <a
-                          key={item.label}
-                          href={item.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={className}
-                          onClick={() => trackEvent(item.event, { source: "bio" })}
-                        >
-                          {content}
-                        </a>
-                      );
-                    }
-
-                    return (
-                      <Link key={item.label} to={item.href} className={className} onClick={() => trackEvent(item.event, { source: "bio" })}>
-                        {content}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.aside
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.06 }}
-              className="space-y-5"
-            >
-              <div className="solution-card p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-200/80">Escolha rápida</p>
-                    <h2 className="mt-2 font-heading text-2xl font-semibold text-white">Comece pelo que você precisa agora</h2>
-                  </div>
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-cyan-200/20 bg-cyan-200/10 text-cyan-100">
-                    <Sparkles size={18} />
-                  </span>
-                </div>
-
-                <div className="mt-5 grid gap-3">
-                  {quickOffers.map((offer) => {
-                    const Icon = offer.icon;
-                    return (
-                      <Link
-                        key={offer.title}
-                        to={offer.href}
-                        className="group flex items-center gap-3 rounded-[0.55rem] border border-white/10 bg-[#08111d]/82 p-4 transition hover:border-cyan-200/35 hover:bg-[#101a2a]"
-                        onClick={() => trackEvent("bio_offer_click", { offer: offer.title })}
-                      >
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-cyan-200/20 bg-cyan-200/10 text-cyan-100">
-                          <Icon size={17} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-heading text-base font-semibold text-white">{offer.title}</span>
-                          <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.12em] text-cyan-100">{offer.price}</span>
-                        </span>
-                        <ArrowRight size={16} className="text-slate-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-cyan-100" />
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="method-card p-5 sm:p-6">
-                <h2 className="font-heading text-xl font-semibold text-white">Links diretos</h2>
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  {socialLinks.map((link) => {
-                    const Icon = link.icon;
-                    return (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        target={link.href.startsWith("http") ? "_blank" : undefined}
-                        rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                        className="flex min-h-[78px] flex-col items-center justify-center gap-2 rounded-sm border border-white/10 bg-[#08111d]/82 text-xs font-semibold text-slate-200 transition hover:border-cyan-200/35 hover:text-cyan-100"
-                        onClick={() => trackEvent("bio_social_click", { social: link.label })}
-                      >
-                        <Icon size={18} />
-                        {link.label}
-                      </a>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-5 rounded-sm border border-cyan-200/20 bg-cyan-200/8 p-4">
-                  <div className="flex gap-2 text-sm text-slate-200">
-                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-cyan-100" />
-                    <p>Atendimento remoto e possibilidade de visitas na Grande Recife.</p>
-                  </div>
-                </div>
-              </div>
-
-              <GradientButton asChild variant="secondary" size="large" className="w-full">
-                <Link to="/">Abrir site completo</Link>
-              </GradientButton>
-            </motion.aside>
-          </section>
-        </Container>
-      </main>
+      <nav aria-label="Outros canais" className="mt-3 flex flex-wrap gap-x-5 text-sm text-slate-300">
+        {socialLinks.map(({ label, href, icon: Icon }) => (
+          <a
+            key={label}
+            className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-cyan-100"
+            href={href}
+            target={href.startsWith("https:") ? "_blank" : undefined}
+            rel={href.startsWith("https:") ? "noopener noreferrer" : undefined}
+            onClick={() => trackEvent("bio_social_click", { social: label })}
+          >
+            <Icon size={16} aria-hidden="true" />{label}
+          </a>
+        ))}
+      </nav>
     </div>
-  );
-};
+  </main>
+);
 
 export default BioPage;
