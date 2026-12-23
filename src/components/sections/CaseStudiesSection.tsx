@@ -1,4 +1,6 @@
 import { Container } from "@/components/ui/container";
+import { trackEvent } from "@/lib/analytics";
+import { whatsappWithMessage } from "@/lib/whatsapp";
 import { siteContent } from "@/data/siteContent";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BarChart3, CheckCircle2, Database, FileCode2 } from "lucide-react";
@@ -88,7 +90,13 @@ export const CaseStudiesSection = () => {
                   <div className="mt-5 border-t border-white/10 pt-4">
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-cyan-200/85">{item.result}</p>
                   </div>
-                  <a href="#contato" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-200 hover:text-white">
+                  <a
+                    href={whatsappWithMessage(`Olá, Denilson! Vi o projeto “${item.title}” no seu site e quero uma solução parecida. Podemos conversar?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("cta_click", { source: "home_case", channel: "whatsapp", project: item.title })}
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-200 hover:text-white"
+                  >
                     Quero uma solução parecida <ArrowUpRight size={15} />
                   </a>
                 </div>
@@ -96,6 +104,9 @@ export const CaseStudiesSection = () => {
             );
           })}
         </div>
+        <a href="/portfolio" className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-200 hover:text-white">
+          Ver portfólio completo <ArrowUpRight size={15} />
+        </a>
       </Container>
     </section>
   );

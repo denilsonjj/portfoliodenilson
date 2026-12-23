@@ -15,7 +15,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
     <main id="main-content" tabIndex={-1}>
       <section className="portfolio-section project-detail" aria-labelledby="project-title">
         <div className="portfolio-container">
-          <a className="portfolio-text-link project-back" href="/#cases">Todos os projetos</a>
+          <a className="portfolio-text-link project-back" href="/portfolio#cases">Todos os projetos</a>
           <div className="project-detail-grid">
             <div><p className="portfolio-eyebrow">{projectLabel(project)}</p><h1 id="project-title">{project.searchTitle ?? project.title}</h1><p className="portfolio-section-copy">{project.summary}</p></div>
             <figure><ProjectVisual project={project} /><figcaption>Ilustração do fluxo do projeto</figcaption></figure>
@@ -40,7 +40,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
             <h2>Tem um desafio parecido?</h2>
             <div className="project-cta-actions">
               <PortfolioQuoteLink source="case" context={{ project }} />
-              <a className="portfolio-text-link" href={`/?interesse=${project.service}#formulario-contato`}>Enviar pelo formulário</a>
+              <a className="portfolio-text-link" href={`/portfolio?interesse=${project.service}#formulario-contato`}>Enviar pelo formulário</a>
             </div>
           </div>
           <nav className="project-related" aria-label="Outros projetos">

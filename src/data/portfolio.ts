@@ -1,7 +1,7 @@
 import { siteContent } from "./siteContent";
 
 export const portfolioSeo = {
-  title: "Sistemas, dashboards e automação em Recife | Denilson Junior",
+  title: "Portfólio de sistemas, dashboards e automações | Denilson Junior",
   description: "Denilson Junior desenvolve sistemas, dashboards e automações na Grande Recife. Veja projetos entregues para RH, logística, gestão financeira e vendas.",
 };
 

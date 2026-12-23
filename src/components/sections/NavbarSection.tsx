@@ -1,4 +1,5 @@
 ﻿import { Container } from "@/components/ui/container";
+import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { siteContent } from "@/data/siteContent";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
@@ -7,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 const sectionIds = ["inicio", "dores", "solucoes", "cases", "metodologia", "faq", "contato"];
 
@@ -65,7 +66,7 @@ export const NavbarSection = () => {
               return (
                 <li key={link.id}>
                   {isRouteLink ? (
-                    <Link to={link.href} className={navLinkClass}>
+                    <a href={link.href} className={navLinkClass}>
                       {link.label}
                       <span
                         className={cn(
@@ -73,7 +74,7 @@ export const NavbarSection = () => {
                           isActive ? "scale-x-100" : "scale-x-0",
                         )}
                       />
-                    </Link>
+                    </a>
                   ) : (
                     <button onClick={() => scrollToSection(link.id)} className={navLinkClass}>
                       {link.label}
@@ -92,7 +93,7 @@ export const NavbarSection = () => {
 
           <div className="hidden lg:block">
             <GradientButton asChild>
-              <a href={siteContent.nav.cta.href}>{siteContent.nav.cta.label}</a>
+              <PortfolioQuoteLink source="home_header" compact />
             </GradientButton>
           </div>
 
@@ -129,9 +130,9 @@ export const NavbarSection = () => {
                   return (
                     <li key={link.id}>
                       {isRouteLink ? (
-                        <Link to={link.href} onClick={() => setIsOpen(false)} className={mobileLinkClass}>
+                        <a href={link.href} onClick={() => setIsOpen(false)} className={mobileLinkClass}>
                           {link.label}
-                        </Link>
+                        </a>
                       ) : (
                         <button
                           onClick={() => {
@@ -147,14 +148,8 @@ export const NavbarSection = () => {
                   );
                 })}
               </ul>
-              <GradientButton
-                asChild
-                className="mt-3 w-full"
-                onClick={() => {
-                  setIsOpen(false);
-                }}
-              >
-                <a href={siteContent.nav.mobileCta.href}>{siteContent.nav.mobileCta.label}</a>
+              <GradientButton asChild className="mt-3 w-full">
+                <PortfolioQuoteLink source="home_menu" />
               </GradientButton>
             </Container>
           </motion.div>

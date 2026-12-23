@@ -98,7 +98,7 @@ const BioPage = () => (
       </section>
 
       <nav aria-label="Projetos, pacotes e avaliações" className="mt-6 flex flex-wrap gap-x-5 border-t border-slate-700/80 pt-2 text-sm font-semibold sm:mt-8">
-        <a className="inline-flex min-h-11 items-center gap-1.5 text-cyan-100 underline-offset-4 hover:underline" href="/#cases" onClick={() => trackEvent("bio_projects_click", { source: "bio" })}>
+        <a className="inline-flex min-h-11 items-center gap-1.5 text-cyan-100 underline-offset-4 hover:underline" href="/portfolio#cases" onClick={() => trackEvent("bio_projects_click", { source: "bio" })}>
           Ver projetos <ArrowRight size={15} aria-hidden="true" />
         </a>
         <a className="inline-flex min-h-11 items-center gap-1.5 text-cyan-100 underline-offset-4 hover:underline" href="/servicos#catalogo" onClick={() => trackEvent("bio_services_click", { source: "bio" })}>

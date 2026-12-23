@@ -5,7 +5,7 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 
 const Analytics = () => {
   const location = useLocation();
-  const portfolioRoute = location.pathname === "/" || location.pathname.startsWith("/projetos/");
+  const portfolioRoute = location.pathname === "/portfolio" || location.pathname.startsWith("/projetos/");
   const [consent, setConsent] = useState<"accepted" | "rejected" | "undecided" | null>(null);
 
   useEffect(() => {

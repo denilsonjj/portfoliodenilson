@@ -28,6 +28,7 @@ export const siteContent = {
     links: [
       { id: "solucoes", label: "Soluções" },
       { id: "cases", label: "Cases" },
+      { id: "portfolio", label: "Portfólio", href: "/portfolio" },
       { id: "servicos", label: "Pacotes", href: "/servicos" },
       { id: "metodologia", label: "Processo" },
       { id: "faq", label: "FAQ" },

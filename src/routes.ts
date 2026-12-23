@@ -8,6 +8,7 @@ const pageModules = import.meta.glob<PageModule>("./pages/*.tsx");
 
 export const pageRoutes: PageRoute[] = [
   { path: "/", page: "Index" },
+  { path: "/portfolio", page: "PortfolioPage" },
   { path: "/bio", page: "BioPage" },
   { path: "/servicos", page: "ServicesPage" },
   { path: "/servicos/:slug", page: "ServiceDetailPage" },

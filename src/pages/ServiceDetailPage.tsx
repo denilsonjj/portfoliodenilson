@@ -12,7 +12,7 @@ import NotFound from "./NotFound";
 export const ServiceDetail = ({ id }: { id: ServiceId }) => {
   const service = servicePages[id];
   const related = projects.filter((project) => service.projectSlugs.includes(project.slug));
-  const contact = `/?interesse=${id}#formulario-contato`;
+  const contact = `/portfolio?interesse=${id}#formulario-contato`;
   const quote = { service: { id, title: service.title } };
 
   return (

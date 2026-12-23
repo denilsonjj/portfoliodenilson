@@ -1,4 +1,5 @@
 ﻿import { Container } from "@/components/ui/container";
+import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { siteContent } from "@/data/siteContent";
 import { usePerformanceMode } from "@/hooks/usePerformanceMode";
@@ -93,7 +94,7 @@ export const HeroSection = () => {
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <GradientButton asChild size="large">
-                <a href={siteContent.hero.primaryCta.href}>{siteContent.hero.primaryCta.label}</a>
+                <PortfolioQuoteLink source="home_hero" />
               </GradientButton>
               <GradientButton asChild variant="secondary" size="large" className="group">
                 <a href={siteContent.hero.secondaryCta.href}>

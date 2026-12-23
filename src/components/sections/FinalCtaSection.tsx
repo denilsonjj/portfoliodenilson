@@ -1,8 +1,9 @@
 ﻿import { Container } from "@/components/ui/container";
+import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { siteContent } from "@/data/siteContent";
 import { trackEvent } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
+import { formatWhatsAppBrief, whatsappWithMessage } from "@/lib/whatsapp";
 import {
   animate,
   motion,
@@ -31,7 +32,7 @@ const isValidEmail = (value: string) => /\S+@\S+\.\S+/.test(value);
 
 export const FinalCtaSection = () => {
   const [values, setValues] = useState<FormValues>(initialState);
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "error">("idle");
   const [message, setMessage] = useState("");
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -56,7 +57,7 @@ export const FinalCtaSection = () => {
     }
   };
 
-  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!values.name.trim() || !values.email.trim() || !values.challenge.trim()) {
@@ -71,31 +72,9 @@ export const FinalCtaSection = () => {
       return;
     }
 
-    setStatus("loading");
-    setMessage(siteContent.contact.form.loading);
-    trackEvent("lead_submit_attempt", { source: "homepage_cta" });
-
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      const payload = { name: values.name, email: values.email, message: values.challenge };
-
-      const { error: insertError } = await supabase.from("contact_messages").insert([payload]);
-      if (insertError) throw insertError;
-
-      const { data, error: functionError } = await supabase.functions.invoke("send-contact-email", {
-        body: payload,
-      });
-      if (functionError || !data?.success) throw functionError || new Error("send-contact-email failed");
-
-      trackEvent("generate_lead", { source: "homepage_cta" });
-      setStatus("success");
-      setMessage(siteContent.contact.form.successMessage);
-      setValues(initialState);
-    } catch {
-      trackEvent("lead_submit_error", { source: "homepage_cta" });
-      setStatus("error");
-      setMessage(siteContent.contact.form.errorSend);
-    }
+    const brief = formatWhatsAppBrief({ name: values.name, email: values.email, brief: values.challenge });
+    trackEvent("whatsapp_brief_open", { source: "home_form" });
+    window.location.assign(whatsappWithMessage(brief));
   };
 
   const handleFormMove = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -157,9 +136,14 @@ export const FinalCtaSection = () => {
                 </li>
               ))}
             </ul>
+
+            <GradientButton asChild size="large" className="mt-8">
+              <PortfolioQuoteLink source="home_contact" />
+            </GradientButton>
           </div>
 
           <motion.div
+            id="formulario-contato"
             ref={formRef}
             whileHover={reduceMotion ? {} : { y: -2 }}
             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
@@ -235,27 +219,20 @@ export const FinalCtaSection = () => {
               </div>
 
               <motion.div whileHover={reduceMotion ? {} : { y: -1, scale: 1.005 }} whileTap={reduceMotion ? {} : { scale: 0.985 }}>
-                <GradientButton type="submit" className="w-full" size="large" disabled={status === "loading"}>
-                  {status === "loading" ? siteContent.contact.form.loading : siteContent.contact.form.submit}
+                <GradientButton type="submit" className="w-full" size="large" >
+                  Continuar no WhatsApp
                 </GradientButton>
               </motion.div>
 
-              <p className="text-xs text-slate-400">{siteContent.contact.form.helper}</p>
+              <p className="text-xs text-slate-400">A mensagem abre pronta no WhatsApp. Confira e toque em Enviar.</p>
 
               {message ? (
                 <p
-                  className={cn(
-                    "rounded-sm border px-3 py-2 text-sm",
-                    status === "success"
-                      ? "border-cyan-200/35 bg-cyan-200/10 text-cyan-100"
-                      : status === "error"
-                        ? "border-rose-400/35 bg-rose-400/10 text-rose-100"
-                        : "border-white/10 bg-[#0d1523] text-slate-300",
-                  )}
+                  className="rounded-sm border border-rose-400/35 bg-rose-400/10 px-3 py-2 text-sm text-rose-100"
                   role="status"
                   aria-live="polite"
                 >
-                  {status === "success" ? `${siteContent.contact.form.successTitle}. ${message}` : message}
+                  {message}
                 </p>
               ) : null}
             </form>

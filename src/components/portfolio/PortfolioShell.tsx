@@ -32,7 +32,7 @@ export const PortfolioHeader = ({ home = false, quote }: { home?: boolean; quote
     >
       <a className="portfolio-skip" href="#main-content">Pular para o conteúdo</a>
       <div className="portfolio-container portfolio-header-inner">
-        <a className="portfolio-brand" href={home ? "#inicio" : "/"} onClick={() => setMenuOpen(false)}>
+        <a className="portfolio-brand" href="/" onClick={() => setMenuOpen(false)}>
           <span className="portfolio-brand-name">{siteContent.brand.name}</span>
           <span className="portfolio-brand-descriptor">{siteContent.brand.descriptor}</span>
         </a>
@@ -52,7 +52,7 @@ export const PortfolioHeader = ({ home = false, quote }: { home?: boolean; quote
             <a
               key={id}
               className={mobileOnly ? "portfolio-mobile-nav-link" : undefined}
-              href={`${home ? "" : "/"}#${id}`}
+              href={`${home ? "" : "/portfolio"}#${id}`}
               onClick={(event) => {
                 if (menuOpen && home && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
                   const section = document.getElementById(id);

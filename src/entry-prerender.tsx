@@ -5,8 +5,9 @@ import { portfolioSeo, projectPath, projectSeo, projects, services } from "./dat
 import { servicePages, servicePath, serviceSeo, servicesCatalogSeo } from "./data/servicePages";
 import { siteContent } from "./data/siteContent";
 import BioPage, { bioSeo } from "./pages/BioPage";
-import Index from "./pages/Index";
+import Index, { homeSeo } from "./pages/Index";
 import LegalPage, { legalDocuments, legalSeo } from "./pages/LegalPage";
+import PortfolioPage from "./pages/PortfolioPage";
 import NotFound, { notFoundSeo } from "./pages/NotFound";
 import { ProjectDetail } from "./pages/ProjectPage";
 import { ServiceDetail } from "./pages/ServiceDetailPage";
@@ -66,7 +67,7 @@ const breadcrumbSchema = (items: Breadcrumb[]): SchemaItem => ({
 
 const homeCrumb = { name: "Início", path: "/" };
 const servicesCrumb = { name: "Serviços", path: "/servicos" };
-const projectsCrumb = { name: "Projetos", path: "/#cases" };
+const projectsCrumb = { name: "Projetos", path: "/portfolio" };
 
 const renderPage = (
   path: string,
@@ -84,7 +85,8 @@ const renderPage = (
 });
 
 export const renderPages = () => [
-  renderPage("/", portfolioSeo, <Index />, homeSchema),
+  renderPage("/", homeSeo, <Index />, homeSchema),
+  renderPage("/portfolio", portfolioSeo, <PortfolioPage />, [breadcrumbSchema([homeCrumb, projectsCrumb])]),
   renderPage("/servicos", servicesCatalogSeo, <ServicesPage />, [breadcrumbSchema([homeCrumb, servicesCrumb])]),
   renderPage("/bio", bioSeo, <BioPage />),
   ...legalDocuments.map((document) => renderPage(`/${document}`, legalSeo(document), <LegalPage />)),
