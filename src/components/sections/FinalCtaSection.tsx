@@ -1,5 +1,5 @@
-import { MessageCircle } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Mail, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
 import { Container } from "@/components/ui/container";
 import { GradientButton } from "@/components/ui/gradient-button";
@@ -7,45 +7,80 @@ import { siteContent } from "@/data/siteContent";
 import { trackEvent } from "@/lib/analytics";
 import { formatWhatsAppBrief, whatsappWithMessage } from "@/lib/whatsapp";
 
-type Field = "name" | "brief" | "email";
+type Field = "name" | "brief";
 
-const isValidEmail = (value: string) => /^\S+@\S+\.\S+$/.test(value);
+const MAX_TILT = 5;
 const labelClass = "block text-sm font-semibold text-slate-200";
 const { email: contactEmail } = siteContent.contact.channels;
+
+const emailWithBrief = (name: string, brief: string) => {
+  const subject = `Pedido de orçamento: ${name}`;
+  const body = `Olá, Denilson!\n\nMeu nome é ${name}.\n\nO que eu preciso:\n${brief}`.replace(/\r?\n/g, "\r\n");
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
 
 export const FinalCtaSection = () => {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<{ field: Field; text: string } | null>(null);
-  const formRef = useRef<HTMLFormElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const frame = useRef(0);
 
   // Antes da hidratação o envio iria para a própria página, com os dados no endereço.
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    setReady(true);
+    return () => cancelAnimationFrame(frame.current);
+  }, []);
 
-  const fail = (field: Field, text: string) => {
-    setError({ field, text });
-    formRef.current?.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+  const readForm = () => {
+    if (!form.current) return null;
+    const values = new FormData(form.current);
+    const read = (field: Field) => String(values.get(field) ?? "").trim();
+    const name = read("name");
+    const brief = read("brief");
+    if (name && brief) return { name, brief };
+
+    const field: Field = name ? "brief" : "name";
+    setError({ field, text: name ? "Conte em uma frase o que você precisa." : "Escreva seu nome." });
+    form.current.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+    return null;
   };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const values = new FormData(event.currentTarget);
-    const read = (field: Field) => String(values.get(field) ?? "").trim();
-    const name = read("name");
-    const brief = read("brief");
-    const email = read("email");
-
-    if (!name) return fail("name", "Escreva seu nome.");
-    if (!brief) return fail("brief", "Conte em uma frase o que você precisa.");
-    if (email && !isValidEmail(email)) return fail("email", "Confira o e-mail ou deixe o campo em branco.");
-
+    const values = readForm();
+    if (!values) return;
     trackEvent("whatsapp_brief_open", { source: "home_form" });
-    window.location.assign(whatsappWithMessage(formatWhatsAppBrief({ name, email, brief })));
+    window.location.assign(whatsappWithMessage(formatWhatsAppBrief(values)));
+  };
+
+  const sendByEmail = () => {
+    const values = readForm();
+    if (!values) return;
+    trackEvent("contact_click", { channel: "email", source: "home_form" });
+    window.location.assign(emailWithBrief(values.name, values.brief));
+  };
+
+  const setTilt = (x: number, y: number) => {
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      const style = form.current?.style;
+      style?.setProperty("--tilt-x", `${((0.5 - y) * 2 * MAX_TILT).toFixed(2)}deg`);
+      style?.setProperty("--tilt-y", `${((x - 0.5) * 2 * MAX_TILT).toFixed(2)}deg`);
+      style?.setProperty("--glow-x", `${((x - 0.5) * 100).toFixed(1)}%`);
+      style?.setProperty("--glow-y", `${((y - 0.5) * 100).toFixed(1)}%`);
+    });
+  };
+
+  // A posição vem da moldura, que não inclina. Medir o próprio cartão faria o ângulo oscilar.
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    setTilt((event.clientX - left) / width, (event.clientY - top) / height);
   };
 
   const fieldProps = (field: Field) => ({
     id: `home-${field}`,
     name: field,
-    className: "input-dark mt-2 text-base",
     "aria-invalid": error?.field === field || undefined,
     "aria-describedby": error?.field === field ? "home-form-error" : undefined,
   });
@@ -66,7 +101,7 @@ export const FinalCtaSection = () => {
           <p className="mt-4 text-sm text-slate-400">
             Prefere e-mail?{" "}
             <a
-              className="inline-flex min-h-11 items-center text-slate-200 underline decoration-white/30 underline-offset-4 hover:text-white"
+              className="inline-flex min-h-11 items-center text-slate-200 underline decoration-white/30 underline-offset-4 transition-colors duration-300 hover:text-white"
               href={`mailto:${contactEmail}`}
               onClick={() => trackEvent("contact_click", { channel: "email", source: "home_contact" })}
             >
@@ -75,45 +110,49 @@ export const FinalCtaSection = () => {
           </p>
         </div>
 
-        <form
-          id="formulario-contato"
-          ref={formRef}
-          onSubmit={onSubmit}
-          onChange={() => setError(null)}
-          noValidate
-          className="home-form scroll-mt-24 rounded-xl border border-white/[0.12] bg-[#0a111d] p-5 sm:p-7"
-          aria-labelledby="home-form-title"
-        >
-          <h3 id="home-form-title" className="text-xl font-semibold text-white">Ou deixe a mensagem pronta</h3>
-          <fieldset disabled={!ready} className="mt-5 space-y-4">
-            <div>
-              <label htmlFor="home-name" className={labelClass}>Seu nome</label>
-              <input {...fieldProps("name")} type="text" autoComplete="name" maxLength={120} required />
+        <div className="home-tilt" onPointerMove={onPointerMove} onPointerLeave={() => setTilt(0.5, 0.5)}>
+          <form
+            id="formulario-contato"
+            ref={form}
+            onSubmit={onSubmit}
+            onChange={() => setError(null)}
+            noValidate
+            className="home-form home-tilt-card scroll-mt-24 rounded-xl border border-white/[0.12] bg-[#0a111d] p-5 sm:p-7"
+            aria-labelledby="home-form-title"
+          >
+            <span className="home-tilt-glow" aria-hidden="true"><span /></span>
+            <div className="relative">
+              <h3 id="home-form-title" className="text-xl font-semibold text-white">Ou deixe a mensagem pronta</h3>
+              <fieldset disabled={!ready} className="mt-5">
+                <label htmlFor="home-name" className={labelClass}>Seu nome</label>
+                <input {...fieldProps("name")} className="input-dark mt-2 text-base" type="text" autoComplete="name" maxLength={120} required />
+                <label htmlFor="home-brief" className={`${labelClass} mt-4`}>O que você precisa?</label>
+                <textarea
+                  {...fieldProps("brief")}
+                  className="input-dark mt-2 min-h-[8.5rem] resize-y text-base"
+                  placeholder="Ex.: controlar o estoque de duas lojas em um lugar só"
+                  maxLength={4000}
+                  required
+                />
+                <GradientButton type="submit" size="large" className="mt-4 h-[3.25rem] w-full whitespace-nowrap px-3 text-base font-bold">
+                  <MessageCircle size={18} aria-hidden="true" /> Continuar no WhatsApp
+                </GradientButton>
+                <button
+                  type="button"
+                  onClick={sendByEmail}
+                  className="mx-auto mt-2 flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-slate-300 underline-offset-4 transition-colors duration-300 hover:text-white hover:underline"
+                >
+                  <Mail size={16} aria-hidden="true" /> Enviar por e-mail
+                </button>
+              </fieldset>
+              <p id="home-form-error" role="status" className="text-center text-sm text-rose-200 [&:not(:empty)]:mt-2">{error?.text}</p>
+              <p className="mt-2 border-t border-white/10 pt-4 text-sm leading-relaxed text-slate-400">
+                A mensagem abre pronta. Confira e toque em Enviar.{" "}
+                <a className="-my-3 inline-block py-3 text-slate-300 underline underline-offset-4 transition-colors duration-300 hover:text-white" href="/privacidade">Privacidade</a>
+              </p>
             </div>
-            <div>
-              <label htmlFor="home-brief" className={labelClass}>O que você precisa?</label>
-              <textarea
-                {...fieldProps("brief")}
-                className="input-dark mt-2 min-h-[7rem] resize-y text-base"
-                placeholder="Ex.: controlar o estoque de duas lojas em um lugar só"
-                maxLength={4000}
-                required
-              />
-            </div>
-            <div>
-              <label htmlFor="home-email" className={labelClass}>E-mail <span className="font-normal text-slate-400">(opcional)</span></label>
-              <input {...fieldProps("email")} type="email" autoComplete="email" maxLength={254} />
-            </div>
-            <GradientButton type="submit" variant="secondary" size="large" className="w-full whitespace-nowrap border-cyan-200/40 px-3 text-cyan-100">
-              <MessageCircle size={18} aria-hidden="true" /> Continuar no WhatsApp
-            </GradientButton>
-          </fieldset>
-          <p id="home-form-error" role="status" className="text-sm text-rose-200 [&:not(:empty)]:mt-4">{error?.text}</p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            A mensagem abre pronta no WhatsApp. Confira e toque em Enviar.{" "}
-            <a className="text-slate-300 underline underline-offset-4 hover:text-white" href="/privacidade">Privacidade</a>
-          </p>
-        </form>
+          </form>
+        </div>
       </Container>
     </section>
   );

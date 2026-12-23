@@ -4,7 +4,7 @@ import { Stars } from "@/components/home/Stars";
 import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
 import { Container } from "@/components/ui/container";
 import { GradientButton } from "@/components/ui/gradient-button";
-import { freelasRating } from "@/data/homeContent";
+import { freelasReviews } from "@/data/homeContent";
 import { siteContent } from "@/data/siteContent";
 import { trackEvent } from "@/lib/analytics";
 
@@ -22,7 +22,7 @@ export const HeroSection = () => (
             Crio sistemas, painéis e automações sob medida para pequenas empresas.
           </p>
 
-          <div className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6 lg:mt-8">
+          <div id="hero-cta" className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6 lg:mt-8">
             <GradientButton asChild size="large" className="h-[3.25rem] text-base font-bold">
               <PortfolioQuoteLink source="home_hero" label="Chamar no WhatsApp" />
             </GradientButton>
@@ -33,15 +33,15 @@ export const HeroSection = () => (
 
           <div className="mt-3 border-t border-white/10 pt-4 text-sm text-slate-300 sm:mt-8 sm:pt-5">
             <p className="flex flex-wrap items-center gap-x-3">
-              <Stars rating={freelasRating.average} />
+              <Stars />
               <a
                 href={siteContent.testimonial.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center underline decoration-white/30 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-cyan-200"
+                className="inline-flex min-h-11 items-center underline decoration-white/30 underline-offset-4 transition-colors duration-300 hover:text-white hover:decoration-cyan-200"
                 onClick={() => trackEvent("reviews_click", { source: "home_hero" })}
               >
-                <span><strong className="font-semibold text-white">{freelasRating.averageLabel} em {freelasRating.reviews} avaliações</strong> na 99Freelas</span>
+                <span><strong className="font-semibold text-white">{freelasReviews} avaliações</strong> na 99Freelas</span>
               </a>
             </p>
             <p className="flex flex-wrap gap-x-5 gap-y-1">

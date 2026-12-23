@@ -1,14 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { pricedServices, quotedServices } from "@/data/homeContent";
+import { automationService, pricedServices } from "@/data/homeContent";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const cellClass =
-  "group relative flex flex-col bg-[#080d15] p-5 transition-colors duration-200 hover:bg-[#0e1827] focus-visible:z-10 focus-visible:outline-offset-[-2px] sm:p-7";
+  "group relative flex flex-col bg-[#080d15] p-5 transition-colors duration-300 hover:bg-[#0e1827] focus-visible:z-10 focus-visible:outline-offset-[-2px] sm:p-7";
 
 const CellArrow = () => (
-  <ArrowRight size={20} aria-hidden="true" className="shrink-0 text-cyan-200 transition-transform duration-200 group-hover:translate-x-1" />
+  <ArrowRight size={20} aria-hidden="true" className="shrink-0 text-cyan-200 transition-transform duration-300 group-hover:translate-x-1" />
 );
 
 const trackService = (service: string) => trackEvent("service_open", { service, source: "home_services" });
@@ -24,39 +24,31 @@ export const ServicesSection = () => (
       </div>
 
       <div className="home-rise mt-8 overflow-hidden rounded-xl border border-white/[0.12] bg-white/[0.12] md:mt-12">
-        <ul className="grid gap-px lg:grid-cols-3">
+        <ul className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
           {pricedServices.map(({ id, title, price, description, deadline, href }) => (
             <li key={id} className="grid">
               <a href={href} className={cellClass} onClick={() => trackService(id)}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 lg:block">
-                  <h3 className="text-xl font-semibold text-white">{title}</h3>
-                  <span className="ml-auto block text-slate-300 lg:mt-7">
-                    <span className="text-sm">desde </span>
-                    <span className="whitespace-nowrap font-heading text-[1.75rem] font-semibold tracking-tight text-cyan-200 lg:text-5xl">{price}</span>
-                  </span>
-                </div>
-                <span className="mt-2 block text-base leading-relaxed text-slate-300 lg:mt-5">{description}</span>
-                <span className="mt-2 flex items-center justify-between gap-3 text-sm text-slate-400 lg:mt-auto lg:pt-6">{deadline} <CellArrow /></span>
+                <h3 className="text-xl font-semibold text-white">{title}</h3>
+                <span className="mt-1 flex items-baseline gap-2 text-sm text-slate-300 sm:mt-6 sm:block">
+                  a partir de
+                  <span className="block whitespace-nowrap font-heading text-[1.75rem] font-semibold leading-tight tracking-tight text-cyan-200 sm:text-[2.6rem]">{price}</span>
+                </span>
+                <span className="mt-2 block text-base leading-relaxed text-slate-300 sm:mt-4">{description}</span>
+                <span className="mt-3 flex items-center justify-between gap-3 text-sm font-semibold text-slate-200 sm:mt-auto sm:pt-6">{deadline ?? "Ver pacotes"} <CellArrow /></span>
               </a>
             </li>
           ))}
         </ul>
-        <ul className="mt-px grid gap-px lg:grid-cols-2">
-          {quotedServices.map(({ id, title, description, href }) => (
-            <li key={id} className="grid">
-              <a href={href} className={cn(cellClass, "justify-center")} onClick={() => trackService(id)}>
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <h3 className="text-xl font-semibold text-white">{title}</h3>
-                    <span className="text-sm font-semibold text-cyan-200">Sob orçamento</span>
-                  </div>
-                  <CellArrow />
-                </div>
-                <span className="mt-2 block max-w-lg text-base leading-relaxed text-slate-300">{description}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <a href={automationService.href} className={cn(cellClass, "mt-px")} onClick={() => trackService(automationService.id)}>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h3 className="text-xl font-semibold text-white">{automationService.title}</h3>
+              <span className="text-base font-semibold text-cyan-200">Sob orçamento</span>
+            </div>
+            <CellArrow />
+          </div>
+          <span className="mt-2 block text-base leading-relaxed text-slate-300">{automationService.description}</span>
+        </a>
       </div>
     </Container>
   </section>

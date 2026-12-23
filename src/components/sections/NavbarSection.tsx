@@ -16,7 +16,6 @@ export const NavbarSection = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const activeSection = useSectionSpy(sectionIds);
-  const pastHero = activeSection !== "inicio";
 
   useBodyScrollLock(isOpen);
 
@@ -45,7 +44,7 @@ export const NavbarSection = () => {
   }, [isOpen]);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200", isScrolled || isOpen ? "border-white/10 bg-[#070b12]" : "border-transparent")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300", isScrolled || isOpen ? "border-white/10 bg-[#070b12]" : "border-transparent")}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-sm focus:bg-[#0a121f] focus:px-3 focus:py-2 focus:text-sm"
@@ -56,7 +55,7 @@ export const NavbarSection = () => {
       <Container>
         <nav className="flex h-16 items-center justify-between gap-3 lg:h-20" aria-label="Navegação principal">
           <a href="#inicio" className="flex min-h-11 min-w-0 flex-col justify-center" onClick={() => setIsOpen(false)}>
-            <span className="whitespace-nowrap font-heading text-base font-semibold leading-tight text-white min-[360px]:text-lg lg:text-[1.35rem]">{siteContent.brand.name}</span>
+            <span className="whitespace-nowrap font-heading text-lg font-semibold leading-tight text-white lg:text-[1.35rem]">{siteContent.brand.name}</span>
             <span className="hidden text-xs text-slate-400 sm:block">{siteContent.brand.descriptor}</span>
           </a>
 
@@ -66,7 +65,7 @@ export const NavbarSection = () => {
                 <a
                   href={href}
                   className={cn(
-                    "inline-flex min-h-11 items-center border-b border-transparent text-sm text-slate-300 transition-colors duration-200 hover:text-cyan-200",
+                    "inline-flex min-h-11 items-center border-b border-transparent text-sm text-slate-300 transition-colors duration-300 hover:text-cyan-200",
                     activeSection === id && "border-cyan-200 text-cyan-200",
                   )}
                 >
@@ -77,17 +76,12 @@ export const NavbarSection = () => {
           </ul>
 
           <div className="flex items-center gap-2">
-            {/* No topo o destaque é do botão principal. Depois dele, este assume a cor cheia. */}
-            <GradientButton
-              asChild
-              variant={pastHero ? "primary" : "secondary"}
-              className={cn("h-11 px-3 duration-200 min-[360px]:px-3.5 sm:px-5 max-[359px]:[&_svg]:hidden", !pastHero && "border-cyan-200/40 text-cyan-100")}
-            >
+            {/* Só contornado: o destaque cheio é do botão do topo e, depois dele, do flutuante. No celular, só o flutuante. */}
+            <GradientButton asChild variant="secondary" className="hidden h-11 border-cyan-200/40 px-5 text-cyan-100 lg:inline-flex">
               <PortfolioQuoteLink
                 source="home_header"
                 compact
-                ariaLabel="Chamar no WhatsApp"
-                label={<span><span className="hidden sm:inline">Chamar no </span>WhatsApp</span>}
+                label="Chamar no WhatsApp"
               />
             </GradientButton>
             <button

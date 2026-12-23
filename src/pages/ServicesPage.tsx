@@ -67,14 +67,14 @@ const serviceCategories: ServiceCategory[] = [
     title: "Landing pages para validar, vender e captar leads",
     description: "Pacotes claros para quem precisa sair do improviso e colocar uma oferta profissional no ar.",
     selectorCopy: "Oferta no ar com CTA direto",
-    entryPrice: "desde R$ 399",
+    entryPrice: "a partir de R$ 300",
     icon: Globe2,
     accent: "text-cyan-200 bg-cyan-200/10 border-cyan-200/24",
     packages: [
       {
         name: "Essencial",
-        price: "A partir de R$ 399",
-        deadline: "1 a 3 dias",
+        price: "A partir de R$ 300",
+        deadline: "48 horas",
         summary: "Página simples com mensagem objetiva e botão de WhatsApp.",
         bestFor: "Profissionais que precisam apresentar uma oferta de forma rápida.",
         features: ["Página única responsiva", "Mensagem principal organizada", "Botão direto para WhatsApp", "Publicação em produção"],
@@ -90,7 +90,7 @@ const serviceCategories: ServiceCategory[] = [
       },
       {
         name: "Completa",
-        price: "Gerar orçamento",
+        price: "Sob orçamento",
         deadline: "7 a 14 dias",
         summary: "Landing premium com tecnologia moderna, animações e integrações.",
         bestFor: "Lançamentos, campanhas pagas e ofertas de maior valor.",
@@ -104,14 +104,14 @@ const serviceCategories: ServiceCategory[] = [
     title: "Sistemas web para organizar operação e atendimento",
     description: "Do painel interno ao fluxo completo, com escopo controlado e evolução planejada.",
     selectorCopy: "Fluxo, pagamento e área admin",
-    entryPrice: "desde R$ 900",
+    entryPrice: "a partir de R$ 600",
     icon: Code2,
     accent: "text-emerald-200 bg-emerald-200/10 border-emerald-200/24",
     packages: [
       {
         name: "Loja Inicial",
-        price: "A partir de R$ 900",
-        deadline: "7 a 15 dias",
+        price: "A partir de R$ 600",
+        deadline: "1 semana",
         summary: "Estrutura inicial para vender, receber pedidos ou apresentar produtos.",
         bestFor: "Lojas pequenas, cardápios, catálogos e pedidos pelo WhatsApp.",
         features: ["Vitrine de produtos ou serviços", "Fluxo de pedido simples", "Botões de contato e pagamento", "Publicação em produção"],
@@ -127,7 +127,7 @@ const serviceCategories: ServiceCategory[] = [
       },
       {
         name: "Sob Medida",
-        price: "Gerar orçamento",
+        price: "Sob orçamento",
         deadline: "A definir",
         summary: "Projeto desenhado com diagnóstico, arquitetura e roadmap.",
         bestFor: "Produtos internos, portais e fluxos com regras de negócio específicas.",
@@ -141,14 +141,14 @@ const serviceCategories: ServiceCategory[] = [
     title: "Planilhas inteligentes para controle e decisão diária",
     description: "Estruturas práticas para reduzir retrabalho e deixar a gestão mais clara.",
     selectorCopy: "Controle rápido com clareza",
-    entryPrice: "desde R$ 200",
+    entryPrice: "a partir de R$ 200",
     icon: FileSpreadsheet,
     accent: "text-lime-200 bg-lime-200/10 border-lime-200/24",
     packages: [
       {
         name: "Controle Essencial",
-        price: "R$ 200",
-        deadline: "2 a 4 dias",
+        price: "A partir de R$ 200",
+        deadline: "1 semana",
         summary: "Planilha limpa, validada e organizada para controle de rotina.",
         bestFor: "Financeiro simples, estoque, produção ou agenda operacional.",
         features: ["Estrutura de abas", "Validações e listas", "Fórmulas principais", "Orientação de uso"],
@@ -178,13 +178,13 @@ const serviceCategories: ServiceCategory[] = [
     title: "Dashboards para enxergar números sem perder tempo",
     description: "Painéis com foco em decisão, não em enfeite: indicador certo, no lugar certo.",
     selectorCopy: "Indicadores sob medida",
-    entryPrice: "gerar orçamento",
+    entryPrice: "a partir de R$ 500",
     icon: BarChart3,
     accent: "text-amber-200 bg-amber-200/10 border-amber-200/24",
     packages: [
       {
         name: "Visão Inicial",
-        price: "Gerar orçamento",
+        price: "A partir de R$ 500",
         deadline: "4 a 7 dias",
         summary: "Painel objetivo para um conjunto pequeno de indicadores.",
         bestFor: "Negócios que querem começar a acompanhar resultados.",
@@ -192,7 +192,7 @@ const serviceCategories: ServiceCategory[] = [
       },
       {
         name: "Gerencial",
-        price: "Gerar orçamento",
+        price: "Sob orçamento",
         deadline: "8 a 14 dias",
         summary: "Dashboard com leitura executiva, segmentações e narrativa de dados.",
         bestFor: "Gestão comercial, financeira, estoque ou produção.",
@@ -201,7 +201,7 @@ const serviceCategories: ServiceCategory[] = [
       },
       {
         name: "Executivo",
-        price: "Gerar orçamento",
+        price: "Sob orçamento",
         deadline: "15 a 25 dias",
         summary: "Painel estratégico com atualização e governança mais fortes.",
         bestFor: "Empresas que dependem de dados confiáveis para rotina decisória.",
@@ -215,13 +215,13 @@ const serviceCategories: ServiceCategory[] = [
     title: "Automações para cortar tarefas repetitivas",
     description: "Fluxos conectando ferramentas, dados e alertas para ganhar velocidade operacional.",
     selectorCopy: "Menos tarefa manual",
-    entryPrice: "gerar orçamento",
+    entryPrice: "sob orçamento",
     icon: Bot,
     accent: "text-rose-200 bg-rose-200/10 border-rose-200/24",
     packages: [
       {
         name: "Fluxo Único",
-        price: "Gerar orçamento",
+        price: "Sob orçamento",
         deadline: "3 a 6 dias",
         summary: "Uma automação bem definida para resolver um gargalo claro.",
         bestFor: "Avisos, cadastros, e-mails, planilhas e atualizações simples.",
@@ -229,7 +229,7 @@ const serviceCategories: ServiceCategory[] = [
       },
       {
         name: "Rotina Automatizada",
-        price: "Gerar orçamento",
+        price: "Sob orçamento",
         deadline: "8 a 14 dias",
         summary: "Conjunto de automações para uma rotina operacional completa.",
         bestFor: "Times que fazem o mesmo trabalho manual todos os dias.",
@@ -238,7 +238,7 @@ const serviceCategories: ServiceCategory[] = [
       },
       {
         name: "Operação Integrada",
-        price: "Gerar orçamento",
+        price: "Sob orçamento",
         deadline: "A definir",
         summary: "Automação mais profunda com integrações e regras de negócio.",
         bestFor: "Processos com múltiplas áreas, aprovações e dados sensíveis.",
@@ -549,14 +549,14 @@ const ServicesPage = () => {
                         <span
                           className={cn(
                             "font-heading text-[11px] font-semibold",
-                            isActive ? "text-slate-950/50" : "text-slate-500",
+                            isActive ? "text-slate-950/75" : "text-slate-400",
                           )}
                         >
                           0{index + 1}
                         </span>
                       </span>
                       <span className="mt-4 block font-heading text-base font-semibold leading-tight">{category.label}</span>
-                      <span className={cn("mt-1.5 block text-xs leading-relaxed", isActive ? "text-slate-950/68" : "text-slate-400")}>
+                      <span className={cn("mt-1.5 block text-xs leading-relaxed", isActive ? "text-slate-950/80" : "text-slate-400")}>
                         {category.selectorCopy}
                       </span>
                       <span
@@ -608,11 +608,11 @@ const ServicesPage = () => {
                     <p className="muted-copy mt-4 text-sm leading-relaxed">{item.summary}</p>
                     <div className="mt-5 grid grid-cols-2 gap-3">
                       <div className="rounded-sm border border-white/10 bg-[#0b1422]/78 p-3">
-                        <p className="text-[10px] uppercase tracking-[0.14em] text-slate-500">Investimento</p>
+                        <p className="text-[10px] uppercase tracking-[0.14em] text-slate-400">Investimento</p>
                         <p className="mt-1 text-sm font-semibold text-cyan-100">{item.price}</p>
                       </div>
                       <div className="rounded-sm border border-white/10 bg-[#0b1422]/78 p-3">
-                        <p className="text-[10px] uppercase tracking-[0.14em] text-slate-500">Prazo</p>
+                        <p className="text-[10px] uppercase tracking-[0.14em] text-slate-400">Prazo</p>
                         <p className="mt-1 text-sm font-semibold text-white">{item.deadline}</p>
                       </div>
                     </div>

@@ -1,3 +1,4 @@
+import { FloatingWhatsApp } from "@/components/home/FloatingWhatsApp";
 import { CaseStudiesSection } from "@/components/sections/CaseStudiesSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -6,6 +7,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { NavbarSection } from "@/components/sections/NavbarSection";
 import { PainPointsSection } from "@/components/sections/PainPointsSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
+import { ReachSection } from "@/components/sections/ReachSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { siteContent } from "@/data/siteContent";
@@ -21,6 +23,7 @@ const Index = () => (
       <HeroSection />
       <PainPointsSection />
       <CaseStudiesSection />
+      <ReachSection />
       <ServicesSection />
       <ProcessSection />
       <FaqSection />
@@ -28,6 +31,7 @@ const Index = () => (
     </main>
 
     <FooterSection />
+    <FloatingWhatsApp />
   </div>
 );
 

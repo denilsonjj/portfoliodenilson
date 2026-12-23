@@ -19,9 +19,11 @@ type PortfolioQuoteLinkProps = {
   ariaLabel?: string;
   /** Troca a mensagem padrão que abre no WhatsApp. */
   message?: string;
+  /** Troca o ícone padrão. */
+  icon?: ReactNode;
 };
 
-export const PortfolioQuoteLink = ({ source, context, className = "portfolio-button", compact = false, label, ariaLabel, message: customMessage }: PortfolioQuoteLinkProps) => {
+export const PortfolioQuoteLink = ({ source, context, className = "portfolio-button", compact = false, label, ariaLabel, message: customMessage, icon }: PortfolioQuoteLinkProps) => {
   const { project, service } = context ?? {};
   const message = customMessage ?? (project
     ? `Olá, Denilson! Vi o projeto “${project.title}” no seu portfólio e tenho um desafio parecido. Podemos conversar sobre um orçamento?`
@@ -39,7 +41,7 @@ export const PortfolioQuoteLink = ({ source, context, className = "portfolio-but
       aria-label={label ? ariaLabel : defaultAriaLabel}
       onClick={() => trackEvent("cta_click", { source, channel: "whatsapp", project: project?.slug, service: project?.service ?? service?.id })}
     >
-      <MessageCircle size={compact ? 15 : 18} aria-hidden="true" className={label ? "shrink-0" : undefined} />
+      {icon ?? <MessageCircle size={compact ? 15 : 18} aria-hidden="true" className={label ? "shrink-0" : undefined} />}
       {label ?? (compact ? "Pedir orçamento" : "Pedir orçamento no WhatsApp")}
     </a>
   );

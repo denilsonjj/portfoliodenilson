@@ -4,7 +4,7 @@ import { initAnalytics, trackPageView } from "@/lib/analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 
 // Recusar e Aceitar usam o mesmo estilo de propósito: nenhuma das escolhas é favorecida.
-const compactButton = "min-h-11 rounded-[0.38rem] border border-white/25 px-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-cyan-200/60 hover:bg-white/5";
+const compactButton = "min-h-11 rounded-[0.38rem] border border-white/25 px-3 text-sm font-semibold text-white transition-colors duration-300 hover:border-cyan-200/60 hover:bg-white/5";
 
 const Analytics = () => {
   const location = useLocation();
@@ -45,7 +45,7 @@ const Analytics = () => {
       {consent === "accepted" ? <VercelAnalytics /> : null}
       {consent === "undecided" ? (
         <aside
-          className={portfolioRoute ? "portfolio-consent" : "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[90] rounded-[0.6rem] border border-white/15 bg-[#0c1522] px-3 py-2 shadow-2xl sm:left-auto sm:max-w-md"}
+          className={portfolioRoute ? "portfolio-consent" : "home-consent fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[90] rounded-[0.6rem] border border-white/15 bg-[#0c1522] px-3 py-2 shadow-2xl sm:left-auto sm:max-w-md"}
           aria-label="Preferências de cookies"
         >
           <div className={portfolioRoute ? "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between" : "flex items-center justify-between gap-3"}>

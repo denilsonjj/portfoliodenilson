@@ -95,7 +95,7 @@ export const siteContent = {
   },
   contact: {
     channels: {
-      email: "juniordenilson363@gmail.com",
+      email: "contato@denilsonjr.com.br",
       phone: "+55 81 97331-9128",
       whatsapp:
         "https://wa.me/5581973319128?text=Olá! Quero conversar sobre um serviço ou projeto.",
