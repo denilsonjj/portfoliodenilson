@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { initAnalytics, trackPageView } from "@/lib/analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
@@ -20,16 +20,27 @@ const Analytics = () => {
     }
   }, []);
 
-  useEffect(() => {
-    if (consent === "accepted") initAnalytics();
-  }, [consent]);
+  const trackedPath = useRef<string | null>(null);
 
   useEffect(() => {
-    if (consent === "accepted") {
-      const path = `${location.pathname}${location.search}${location.hash}`;
-      trackPageView(path);
+    if (consent !== "accepted") return;
+    const path = `${location.pathname}${location.search}`;
+    if (trackedPath.current === path) return;
+
+    // A tag do Google já registra a primeira página ao carregar; aqui entram só as trocas de página.
+    if (trackedPath.current === null) {
+      trackedPath.current = path;
+      initAnalytics();
+      return;
     }
-  }, [consent, location.pathname, location.search, location.hash]);
+
+    // Espera a página nova definir o próprio título antes de registrar a visita.
+    const timer = window.setTimeout(() => {
+      trackedPath.current = path;
+      trackPageView(path);
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [consent, location.pathname, location.search]);
 
   const chooseConsent = (choice: "accepted" | "rejected") => {
     try {

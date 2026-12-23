@@ -367,7 +367,7 @@ const ServicesPage = () => {
 
             <div className="hidden md:block">
               <GradientButton asChild>
-                <a href={siteContent.contact.channels.whatsapp} target="_blank" rel="noreferrer">
+                <a href={siteContent.contact.channels.whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent("whatsapp_click", { source: "services_header" })}>
                   WhatsApp
                   <MessageCircle size={15} />
                 </a>
@@ -400,7 +400,7 @@ const ServicesPage = () => {
                   </a>
                 ))}
                 <GradientButton asChild className="mt-3 w-full">
-                  <a href={siteContent.contact.channels.whatsapp} target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)}>
+                  <a href={siteContent.contact.channels.whatsapp} target="_blank" rel="noreferrer" onClick={() => { setIsMenuOpen(false); trackEvent("whatsapp_click", { source: "services_menu" }); }}>
                     Abrir WhatsApp
                   </a>
                 </GradientButton>

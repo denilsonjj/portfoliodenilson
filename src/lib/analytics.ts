@@ -31,7 +31,6 @@ export const initAnalytics = () => {
   window.gtag = gtag;
   gtag("js", new Date());
   gtag("config", GA_MEASUREMENT_ID, {
-    send_page_view: false,
     anonymize_ip: true,
   });
 
@@ -52,6 +51,10 @@ export const trackEvent = (eventName: string, params: AnalyticsParams = {}) => {
   if (!canTrack() || !window.gtag) return;
 
   window.gtag("event", eventName, params);
+
+  // Todo caminho até o WhatsApp também vira um evento único, usado como conversão no Google Analytics.
+  const opensWhatsApp = params.channel === "whatsapp" || eventName === "bio_whatsapp_click" || eventName === "whatsapp_brief_open";
+  if (opensWhatsApp) window.gtag("event", "whatsapp_click", params);
 };
 
 export const openTrackedLink = (url: string, eventName: string, params: AnalyticsParams = {}) => {
