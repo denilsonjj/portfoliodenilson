@@ -1,0 +1,207 @@
+.hero-motion {
+  width: min(100%, 620px);
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  font: 500 14px/1.3 Manrope, Arial, sans-serif;
+  color: #f4f9ff;
+  --line: rgba(179,198,224,.16);
+  --muted: #9caac0;
+  --cyan: #35e7ff;
+  --ease: cubic-bezier(.22,.8,.23,1);
+}
+.hero-motion *, .hero-motion *::before, .hero-motion *::after { box-sizing: border-box }
+.hero-motion .hm-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.hero-motion svg {
+  width: 1.28em; height: 1.28em; flex:none;
+  fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.hero-motion .hm-scene {
+  position:relative; aspect-ratio: 620/430; overflow:hidden;
+  background:#0a111d; border:1px solid var(--line); border-radius:14px;
+  font-size:max(11px,2.24cqw); white-space:nowrap;
+}
+.hero-motion .hm-head, .hero-motion .hm-head span, .hero-motion .hm-kpi span,
+.hero-motion .hm-old, .hero-motion .hm-task, .hero-motion .hm-sent, .hero-motion button {
+  display:flex; align-items:center; gap:1.2cqw;
+}
+.hero-motion .hm-head {
+  position:absolute; inset:0 3.3% auto; height:15%;
+  font:600 max(15px,3.2cqw)/1 "Space Grotesk",Arial,sans-serif;
+}
+.hero-motion .hm-head svg, .hero-motion .hm-kpi .hm-new svg { color:var(--cyan) }
+.hero-motion .hm-head span {
+  margin-left:auto; color:var(--muted); font:500 max(11px,2.1cqw)/1 Manrope,Arial,sans-serif;
+}
+.hero-motion .hm-head span svg { color:inherit }
+.hero-motion .hm-card {
+  position:absolute; background:#0e1827; border:1px solid var(--line);
+  border-radius:clamp(7px,1.75cqw,11px); padding:2.3cqw;
+  box-shadow:0 5px 12px #03081730;
+}
+.hero-motion .hm-kpi { --cut:14% 0%; top:15%; width:29.8%; height:22%; display:grid; align-items:center }
+.hero-motion .hm-k0 { left:3.3%; --from:translate(23%, -25%) rotate(-8deg); --delay:.86s }
+.hero-motion .hm-k1 { left:35.1%; --from:translate(60%, 20%) rotate(8deg); --delay:1.39s }
+.hero-motion .hm-k2 { right:3.3%; --from:translate(-20%, 135%) rotate(-6deg); --delay:1.83s }
+.hero-motion .hm-kpi span { color:var(--muted) }
+.hero-motion .hm-kpi strong {
+  display:block; margin-top:1cqw; font:600 max(15px,4.3cqw)/1.1 "Space Grotesk",Arial,sans-serif;
+  letter-spacing:-.035em;
+}
+.hero-motion small { margin-left:.22em; font:500 max(11px,2.3cqw)/1 Manrope,Arial,sans-serif; color:var(--muted) }
+.hero-motion .hm-old {
+  position:absolute; inset:0; justify-content:center; opacity:0; color:#bbc9dc;
+  background:linear-gradient(115deg,#1e2b3e,#142034); border-radius:inherit;
+}
+.hero-motion .hm-k2 .hm-old svg { color:#f5b85b }
+.hero-motion .hm-chart, .hero-motion .hm-tasks { top:40%; height:44% }
+.hero-motion .hm-chart { left:3.3%; width:53%; --from:translate(6%,-16%) rotate(5deg); --delay:1.12s }
+.hero-motion b { font:600 max(12px,2.6cqw)/1.2 "Space Grotesk",Arial,sans-serif }
+.hero-motion .hm-chart .hm-old { inset:2cqw auto auto 2.3cqw; background:none }
+.hero-motion .hm-plot {
+  position:absolute; inset:27% 4% 18%;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 33.333%;
+  border-bottom:1px solid var(--line);
+}
+.hero-motion .hm-col { position:absolute; top:0; bottom:0; width:14.2857%; left:calc(var(--i)*14.2857%) }
+.hero-motion .hm-col span {
+  position:absolute; top:calc(100% + 1cqw); width:100%; text-align:center;
+  color:var(--muted); font-size:max(11px,1.95cqw);
+}
+.hero-motion .hm-bar {
+  position:absolute; inset:0 22%; transform-origin:50% 100%;
+  transform:scaleY(var(--h)); border-radius:5px 5px 1px 1px;
+  background:linear-gradient(#35e7ff,#2563eb);
+  --row:translate(calc(-178.57% * var(--i)),calc(-94% + 15% * var(--i))) rotate(90deg);
+}
+.hero-motion .hm-bar::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; opacity:0;
+  background:linear-gradient(#485b74 0 24%,#182535 24% 26%,#52667e 26% 66%,#182535 66% 68%,#394e67 68%);
+}
+.hero-motion .hm-c0 { --i:0; --h:0.36; --bar-delay:1.630s }
+.hero-motion .hm-c1 { --i:1; --h:0.57; --bar-delay:1.735s }
+.hero-motion .hm-c2 { --i:2; --h:0.46; --bar-delay:1.840s }
+.hero-motion .hm-c3 { --i:3; --h:0.75; --bar-delay:1.945s }
+.hero-motion .hm-c4 { --i:4; --h:0.63; --bar-delay:2.050s }
+.hero-motion .hm-c5 { --i:5; --h:0.97; --bar-delay:2.155s }
+.hero-motion .hm-c6 { --i:6; --h:0.81; --bar-delay:2.260s }
+.hero-motion .hm-c5 .hm-bar { background:linear-gradient(#97f7ff,#35e7ff); box-shadow:0 0 15px #35e7ff26 }
+.hero-motion .hm-tasks {
+  --cut:29% 0%; right:3.3%; width:38.4%; --from:translate(-13%,35%) rotate(7deg); --delay:1.98s;
+}
+.hero-motion .hm-task { height:25%; border-top:1px solid var(--line); gap:1.6cqw }
+.hero-motion .hm-tasks .hm-new { height:100% }
+.hero-motion .hm-tasks b { display:block; height:25% }
+.hero-motion .hm-task i {
+  display:grid; place-items:center; width:1.32em; height:1.32em;
+  border-radius:5px; background:#35e7ff14; color:var(--cyan);
+}
+.hero-motion .hm-task svg { width:1.1em; stroke-width:2.6; stroke-dasharray:24; stroke-dashoffset:0 }
+.hero-motion .hm-task:nth-child(2) { --tick:3.02s }
+.hero-motion .hm-task:nth-child(3) { --tick:3.33s }
+.hero-motion .hm-task:nth-child(4) { --tick:3.64s }
+.hero-motion .hm-sent, .hero-motion .hm-caption, .hero-motion button {
+  position:absolute; top:92%; transform:translateY(-50%); font-size:max(11px,2.1cqw);
+}
+.hero-motion .hm-sent {
+  left:3.3%; padding:1.1cqw 1.6cqw; color:#97f7ff; background:#35e7ff0c;
+  border:1px solid #35e7ff36; border-radius:8px;
+}
+.hero-motion .hm-caption { left:50%; transform:translate(-50%,-50%); color:var(--muted) }
+.hero-motion button {
+  right:1.8%; min-height:44px; min-width:44px; padding:0 1.5cqw;
+  border:0; border-radius:8px; background:transparent; color:var(--muted);
+  font-family:inherit; cursor:pointer;
+}
+.hero-motion button:disabled { visibility:hidden }
+.hero-motion button:hover { color:var(--cyan) }
+.hero-motion button:focus-visible { outline:2px solid var(--cyan); outline-offset:-3px }
+.hero-motion .hm-beam {
+  position:absolute; inset:0; opacity:0; pointer-events:none;
+  background:linear-gradient(90deg,transparent 39%,#35e7ff15 49.7%,#97f7ff 50%,#35e7ff22 50.3%,transparent 54%);
+}
+
+@container (max-width: 479px) {
+  .hero-motion .hm-scene { aspect-ratio: 1/1.16 }
+  .hero-motion .hm-head { height:13% }
+  .hero-motion .hm-kpi { top:13%; height:17%; padding:1.4cqw }
+  .hero-motion .hm-kpi .hm-new svg, .hero-motion small { display:none }
+  .hero-motion .hm-kpi .hm-new span { white-space:normal; line-height:1.06; min-height:2.12em }
+  .hero-motion .hm-kpi strong { font-size:5.15cqw }
+  .hero-motion .hm-k0 { --cut:0% -80% 0% 0%; --from:translate(18%,-24%) rotate(-7deg) }
+  .hero-motion .hm-k0 .hm-old { right:-78%; box-shadow:0 0 0 1px var(--line) }
+  .hero-motion .hm-k1 { --from:translate(93%,18%) rotate(8deg) }
+  .hero-motion .hm-k2 { --cut:0% 0% 0% -25%; --from:translate(-19%,253%) rotate(-7deg); z-index:1 }
+  .hero-motion .hm-k2 .hm-old { left:-22% }
+  .hero-motion .hm-chart { top:32%; width:93.4%; height:35%; --from:translate(-9%,-12%) rotate(4deg) scale(.84) }
+  .hero-motion .hm-plot { --length:3.65; inset:25% 3% 21% }
+  .hero-motion .hm-col span { top:calc(100% + 1.2cqw) }
+  .hero-motion .hm-tasks { --cut:0%; top:69%; height:15%; width:93.4%; padding:1.5cqw; --from:translate(1%,12%) rotate(4deg) }
+  .hero-motion .hm-tasks .hm-new { display:flex; align-items:center; justify-content:space-around }
+  .hero-motion .hm-tasks b, .hero-motion .hm-task:last-child { display:none }
+  .hero-motion .hm-task { border:0; height:auto }
+  .hero-motion .hm-sent { padding:1.8cqw }
+  .hero-motion .hm-caption { opacity:1; top:5%; left:auto; right:3.3%; transform:none }
+  .hero-motion .hm-head span { display:none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-motion[data-phase="wait"], .hero-motion[data-phase="play"] { --state:running }
+  .hero-motion[data-phase="wait"] { --state:paused }
+  .hero-motion[data-phase="play"] :is(.hm-card,.hm-bar,.hm-beam) { will-change:transform }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-card {
+    animation:hm-fit .94s var(--ease) var(--delay) both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-old {
+    animation:hm-hide .39s ease calc(var(--delay) + .12s) both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-new {
+    animation:hm-show .48s ease calc(var(--delay) + .32s) both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-head {
+    animation:hm-show .68s ease 1.07s both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-beam {
+    animation:hm-scan 1.98s ease-in-out .52s both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-bar {
+    animation:hm-pivot 1.16s var(--ease) var(--bar-delay) both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-bar::after {
+    animation:hm-hide .5s ease calc(var(--bar-delay) + .2s) both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-task svg {
+    animation:hm-check .44s ease var(--tick) both var(--state);
+  }
+  .hero-motion:is([data-phase="wait"],[data-phase="play"]) .hm-sent {
+    animation:hm-send .62s var(--ease) 3.99s both var(--state);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-motion button { display:none }
+}
+@keyframes hm-fit {
+  0% { transform:var(--from); clip-path:inset(var(--cut,0%) round 10px) }
+  76% { transform:translateY(-1%) rotate(-.4deg); clip-path:inset(0% round 10px) }
+  100% { transform:none; clip-path:inset(0% round 10px) }
+}
+@keyframes hm-hide { from { opacity:1 } to { opacity:0 } }
+@keyframes hm-show { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:none } }
+@keyframes hm-scan {
+  0% { transform:translateX(-54%); opacity:0 }
+  15%,85% { opacity:1 }
+  100% { transform:translateX(54%); opacity:0 }
+}
+@keyframes hm-pivot {
+  0% { transform:var(--row) scale(.37, var(--length,2.63)); animation-timing-function:ease-in }
+  17% { transform:var(--row) scale(.43, calc(var(--length,2.63)*.92)) rotate(0deg) }
+  72% { transform:translate(0,0) rotate(-2deg) scale(.97,calc(var(--h)*1.075)) }
+  88% { transform:translate(0,0) rotate(.6deg) scale(1.02,calc(var(--h)*.977)) }
+  100% { transform:translate(0,0) rotate(0deg) scale(1,var(--h)) }
+}
+@keyframes hm-check { from { stroke-dashoffset:24 } to { stroke-dashoffset:0 } }
+@keyframes hm-send {
+  from { opacity:0; transform:translateY(-20%) scale(.93) }
+  75% { opacity:1; transform:translateY(-52%) scale(1.015) }
+  to { opacity:1; transform:translateY(-50%) scale(1) }
+}
+

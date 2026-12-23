@@ -9,7 +9,7 @@ const pins = [
   { id: "sistemas", label: "Softwares de gestão", icon: LayoutGrid, href: servicePath("sistemas"), left: "34%", top: "26%", delay: "0s", labelY: "20%" },
   { id: "dashboards", label: "Dashboards e indicadores", icon: BarChart3, href: servicePath("dashboards"), left: "67%", top: "36%", delay: "0.45s", labelY: "34%" },
   { id: "automacoes", label: "Automações de processos", icon: Workflow, href: servicePath("automacoes"), left: "30%", top: "50%", delay: "0.9s", labelY: "48%" },
-  { id: "agentes-ia", label: "Agentes de IA", icon: Bot, href: "/?interesse=agentes-ia#contato", left: "71%", top: "62%", delay: "1.35s", labelY: "62%" },
+  { id: "agentes-ia", label: "Agentes de IA", icon: Bot, href: "/portfolio?interesse=agentes-ia#contato", left: "71%", top: "62%", delay: "1.35s", labelY: "62%" },
   { id: webService.id, label: webService.title, icon: Globe2, href: webService.href, left: "44%", top: "76%", delay: "1.8s", labelY: "76%" },
 ];
 

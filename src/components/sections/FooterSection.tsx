@@ -8,17 +8,17 @@ export const FooterSection = () => {
         <div>
           <p className="font-heading text-xl font-semibold text-cyan-200">{siteContent.brand.name}</p>
           <p className="mt-2 max-w-md text-sm text-slate-400">{siteContent.footer.note}</p>
-          <p className="mt-2 max-w-md text-xs text-slate-500">{siteContent.seo.localServiceLine}</p>
+          <p className="mt-2 max-w-md text-xs text-slate-400">{siteContent.seo.localServiceLine}</p>
         </div>
 
-        <div className="flex flex-wrap gap-5 text-sm text-slate-400">
+        <div className="flex flex-wrap gap-x-5 text-sm text-slate-400">
           {siteContent.footer.links.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-              className="transition-colors duration-300 hover:text-white"
+              className="inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white"
             >
               {link.label}
             </a>

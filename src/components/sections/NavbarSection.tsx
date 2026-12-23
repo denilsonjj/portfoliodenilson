@@ -1,45 +1,51 @@
-﻿import { Container } from "@/components/ui/container";
+import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
+import { Container } from "@/components/ui/container";
 import { GradientButton } from "@/components/ui/gradient-button";
+import { homeNav } from "@/data/homeContent";
 import { siteContent } from "@/data/siteContent";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useSectionSpy } from "@/hooks/useSectionSpy";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
 
-const sectionIds = ["inicio", "dores", "solucoes", "cases", "metodologia", "faq", "contato"];
-
-const scrollToSection = (id: string) => {
-  const element = document.getElementById(id);
-  if (!element) return;
-  element.scrollIntoView({ behavior: "smooth", block: "start" });
-};
+const sectionIds = ["inicio", "dores", "cases", "solucoes", "metodologia", "faq", "contato"];
 
 export const NavbarSection = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const activeSection = useSectionSpy(sectionIds);
-  const location = useLocation();
+  const pastHero = activeSection !== "inicio";
 
   useBodyScrollLock(isOpen);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 14);
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navClass = cn(
-    "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-    isScrolled ? "border-b border-white/10 bg-[#070b12]/74 backdrop-blur-2xl" : "bg-transparent",
-  );
+  useEffect(() => {
+    if (!isOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      menuButton.current?.focus();
+    };
+    const onResize = () => desktop.matches && setIsOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [isOpen]);
 
   return (
-    <header className={navClass}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200", isScrolled || isOpen ? "border-white/10 bg-[#070b12]" : "border-transparent")}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-sm focus:bg-[#0a121f] focus:px-3 focus:py-2 focus:text-sm"
@@ -48,113 +54,72 @@ export const NavbarSection = () => {
       </a>
 
       <Container>
-        <nav className="flex h-20 items-center justify-between" aria-label="Navegação principal">
-          <button onClick={() => scrollToSection("inicio")} className="text-left" aria-label="Ir para início">
-            <p className="font-heading text-[1.35rem] font-semibold text-white">{siteContent.brand.name}</p>
-            <p className="text-[11px] uppercase tracking-[0.12em] text-slate-400">{siteContent.brand.descriptor}</p>
-          </button>
+        <nav className="flex h-16 items-center justify-between gap-3 lg:h-20" aria-label="Navegação principal">
+          <a href="#inicio" className="flex min-h-11 min-w-0 flex-col justify-center" onClick={() => setIsOpen(false)}>
+            <span className="whitespace-nowrap font-heading text-base font-semibold leading-tight text-white min-[360px]:text-lg lg:text-[1.35rem]">{siteContent.brand.name}</span>
+            <span className="hidden text-xs text-slate-400 sm:block">{siteContent.brand.descriptor}</span>
+          </a>
 
-          <ul className="hidden items-center gap-5 lg:flex lg:gap-7 xl:gap-9">
-            {siteContent.nav.links.map((link) => {
-              const isRouteLink = "href" in link && link.href.startsWith("/");
-              const isActive = isRouteLink ? location.pathname === link.href : activeSection === link.id;
-              const navLinkClass = cn(
-                "relative text-sm text-slate-300 transition-colors duration-300 hover:text-cyan-200",
-                isActive && "text-cyan-200",
-              );
-
-              return (
-                <li key={link.id}>
-                  {isRouteLink ? (
-                    <a href={link.href} className={navLinkClass}>
-                      {link.label}
-                      <span
-                        className={cn(
-                          "absolute -bottom-1 left-0 h-px w-full bg-cyan-200 transition-transform duration-300",
-                          isActive ? "scale-x-100" : "scale-x-0",
-                        )}
-                      />
-                    </a>
-                  ) : (
-                    <button onClick={() => scrollToSection(link.id)} className={navLinkClass}>
-                      {link.label}
-                      <span
-                        className={cn(
-                          "absolute -bottom-1 left-0 h-px w-full bg-cyan-200 transition-transform duration-300",
-                          isActive ? "scale-x-100" : "scale-x-0",
-                        )}
-                      />
-                    </button>
+          <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+            {homeNav.map(({ id, label, href }) => (
+              <li key={id}>
+                <a
+                  href={href}
+                  className={cn(
+                    "inline-flex min-h-11 items-center border-b border-transparent text-sm text-slate-300 transition-colors duration-200 hover:text-cyan-200",
+                    activeSection === id && "border-cyan-200 text-cyan-200",
                   )}
-                </li>
-              );
-            })}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
 
-          <div className="hidden lg:block">
-            <GradientButton asChild>
-              <PortfolioQuoteLink source="home_header" compact />
+          <div className="flex items-center gap-2">
+            {/* No topo o destaque é do botão principal. Depois dele, este assume a cor cheia. */}
+            <GradientButton
+              asChild
+              variant={pastHero ? "primary" : "secondary"}
+              className={cn("h-11 px-3 duration-200 min-[360px]:px-3.5 sm:px-5 max-[359px]:[&_svg]:hidden", !pastHero && "border-cyan-200/40 text-cyan-100")}
+            >
+              <PortfolioQuoteLink
+                source="home_header"
+                compact
+                ariaLabel="Chamar no WhatsApp"
+                label={<span><span className="hidden sm:inline">Chamar no </span>WhatsApp</span>}
+              />
             </GradientButton>
+            <button
+              type="button"
+              ref={menuButton}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[0.38rem] border border-slate-600/55 bg-[#0e1624] text-slate-100 lg:hidden"
+              onClick={() => setIsOpen((open) => !open)}
+              aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={isOpen}
+              aria-controls="home-menu"
+            >
+              {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            </button>
           </div>
-
-          <button
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-slate-700/70 bg-[#101826]/80 text-slate-100 lg:hidden"
-            onClick={() => setIsOpen((prev) => !prev)}
-            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
         </nav>
       </Container>
 
-      <AnimatePresence>
-        {isOpen ? (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="border-t border-white/10 bg-[#070b12]/96 backdrop-blur-2xl lg:hidden"
-          >
-            <Container className="py-4">
-              <ul className="space-y-2">
-                {siteContent.nav.links.map((link) => {
-                  const isRouteLink = "href" in link && link.href.startsWith("/");
-                  const isActive = isRouteLink ? location.pathname === link.href : activeSection === link.id;
-                  const mobileLinkClass = cn(
-                    "block w-full rounded-sm border border-transparent px-4 py-3 text-left text-sm text-slate-200 transition",
-                    isActive ? "border-cyan-200/35 bg-[#0f1726]" : "hover:border-cyan-200/25 hover:bg-[#0d1522]",
-                  );
-
-                  return (
-                    <li key={link.id}>
-                      {isRouteLink ? (
-                        <a href={link.href} onClick={() => setIsOpen(false)} className={mobileLinkClass}>
-                          {link.label}
-                        </a>
-                      ) : (
-                        <button
-                          onClick={() => {
-                            scrollToSection(link.id);
-                            setIsOpen(false);
-                          }}
-                          className={mobileLinkClass}
-                        >
-                          {link.label}
-                        </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              <GradientButton asChild className="mt-3 w-full">
-                <PortfolioQuoteLink source="home_menu" />
-              </GradientButton>
-            </Container>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {isOpen ? (
+        <div id="home-menu" className="home-menu border-t border-white/10 lg:hidden">
+          <Container className="py-2">
+            <ul className="divide-y divide-white/10">
+              {homeNav.map(({ id, label, href }) => (
+                <li key={id}>
+                  <a href={href} onClick={() => setIsOpen(false)} className="flex min-h-[3.25rem] items-center text-base font-semibold text-slate-100 hover:text-cyan-200">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
+      ) : null}
     </header>
   );
 };

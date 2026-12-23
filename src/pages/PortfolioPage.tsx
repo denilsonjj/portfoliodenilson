@@ -13,14 +13,14 @@ import { servicePath } from "@/data/servicePages";
 import { siteContent } from "@/data/siteContent";
 import { trackEvent } from "@/lib/analytics";
 
-const proof = siteContent.proof.items.slice(0, 2);
+const proof = siteContent.proof.items;
 const reviewedProjects = projects.filter((project) => project.review).slice(0, 3);
 const homepageServices = [...services.map((item) => ({ ...item, href: servicePath(item.id) })), webService];
 const faqs = [
   { question: "Quanto custa um projeto sob medida?", answer: "Depende do escopo, das integrações e das fontes de dados. Depois de entender sua rotina, monto uma proposta com o que será entregue, prazo e investimento." },
   { question: "Dá para aproveitar minhas planilhas e ferramentas atuais?", answer: "Sim. Primeiro avalio as planilhas, sistemas e integrações que você já usa. A proposta indica o que dá para reaproveitar e o que precisa ser ajustado." },
   { question: "Como funciona o atendimento fora de Recife?", answer: "O projeto pode ser conduzido online, do levantamento à entrega. Também faço visitas na Grande Recife quando o projeto pede acompanhamento presencial." },
-  siteContent.faq.items[2],
+  siteContent.faq.items[0],
 ];
 
 const PortfolioPage = () => {

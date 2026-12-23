@@ -1,66 +1,32 @@
-﻿import { Container } from "@/components/ui/container";
-import { siteContent } from "@/data/siteContent";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
+import { Container } from "@/components/ui/container";
+import { homeFaqs } from "@/data/homeContent";
 
-export const FaqSection = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  return (
-    <section id={siteContent.faq.id} className="section-wrap surface-base scroll-mt-24" aria-labelledby="faq-title">
-      <Container className="max-w-4xl">
-        <h2 id="faq-title" className="text-center font-heading text-3xl font-bold text-white sm:text-4xl">
-          {siteContent.faq.title}
-        </h2>
-
-        <div className="mt-10 space-y-3">
-          {siteContent.faq.items.map((item, index) => {
-            const isOpen = openIndex === index;
-            const panelId = `faq-panel-${index}`;
-            const buttonId = `faq-button-${index}`;
-
-            return (
-              <article key={item.question} className="faq-card overflow-hidden">
-                <h3>
-                  <button
-                    id={buttonId}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex((prev) => (prev === index ? null : index))}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
-                  >
-                    <span className="text-base font-semibold text-white sm:text-lg">{item.question}</span>
-                    <ChevronDown
-                      size={18}
-                      className={`text-cyan-200 transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
-                    />
-                  </button>
-                </h3>
-
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.24 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="muted-copy border-t border-white/10 px-5 py-4 text-sm leading-relaxed sm:px-6 sm:text-base">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
-              </article>
-            );
-          })}
-        </div>
-      </Container>
-    </section>
-  );
-};
+export const FaqSection = () => (
+  <section id="faq" className="scroll-mt-16 py-12 md:py-24" aria-labelledby="faq-title">
+    <Container className="grid gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div>
+        <h2 id="faq-title" className="home-title">Dúvidas comuns</h2>
+        <p className="mt-3 text-base leading-relaxed text-slate-300 lg:mt-5">Não achou a sua? Pergunte direto para mim.</p>
+        <PortfolioQuoteLink
+          source="home_faq"
+          label="Perguntar no WhatsApp"
+          message="Olá, Denilson! Vi seu site e tenho uma dúvida."
+          className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
+        />
+      </div>
+      <div className="border-b border-white/10">
+        {homeFaqs.map(({ question, answer }, index) => (
+          <details key={question} name="home-faq" open={index === 0} className="group border-t border-white/10">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold text-white transition-colors duration-200 hover:text-cyan-200 [&::-webkit-details-marker]:hidden">
+              {question}
+              <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-cyan-200 transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+            <p className="max-w-[65ch] pb-6 text-base leading-relaxed text-slate-300">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </Container>
+  </section>
+);

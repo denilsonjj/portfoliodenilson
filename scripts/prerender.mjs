@@ -43,7 +43,7 @@ try {
       .replace(/(<meta\s+(?:name|property)="(?:og:image|twitter:image)"\s+content=")[^"]+/g, (_, prefix) => `${prefix}${escapeHtml(shareImage)}`)
       .replace(/(<meta\s+property="og:url"\s+content=")[^"]+/, (_, prefix) => `${prefix}${escapeHtml(url)}`)
       .replace(/(<link\s+rel="canonical"\s+href=")[^"]+/, (_, prefix) => `${prefix}${escapeHtml(url)}`)
-      .replace(/<noscript>.*?<\/noscript>\s*/, "<noscript><style>.portfolio-form { display: none }</style></noscript>\n    ")
+      .replace(/<noscript>.*?<\/noscript>\s*/, "<noscript><style>.portfolio-form, .home-form { display: none }</style></noscript>\n    ")
       .replace('<div id="root"></div>', () => `<div id="root" data-prerendered="${page.path}">${page.markup}</div>`);
     if (assets.length) html = html.replace("</head>", `  ${assets.join("\n    ")}\n  </head>`);
     if (!page.indexable) {

@@ -8,7 +8,7 @@ export const whatsappWithMessage = (message: string) => {
 
 type ProjectBrief = {
   name: string;
-  email: string;
+  email?: string;
   brief: string;
   phone?: string;
   service?: string;

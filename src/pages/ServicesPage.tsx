@@ -276,7 +276,7 @@ const buildWhatsAppUrl = (values: Pick<FormValues, "service" | "packageName" | "
 };
 
 const ServicesPage = () => {
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   const [activeCategoryId, setActiveCategoryId] = useState(serviceCategories[0].id);
   const [values, setValues] = useState<FormValues>(initialValues);
   const [isPreview, setIsPreview] = useState<boolean | null>(null);
@@ -285,6 +285,11 @@ const ServicesPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => setIsPreview(isLocalWhatsAppPreview()), []);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(search).get("servico");
+    if (serviceCategories.some(({ id }) => id === requested)) setActiveCategoryId(requested!);
+  }, [search]);
 
   useEffect(() => {
     if (hash === "#catalogo") document.getElementById("catalogo")?.scrollIntoView();

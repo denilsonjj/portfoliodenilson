@@ -1,274 +1,119 @@
-﻿import { Container } from "@/components/ui/container";
+import { MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PortfolioQuoteLink } from "@/components/portfolio/PortfolioQuoteLink";
+import { Container } from "@/components/ui/container";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { siteContent } from "@/data/siteContent";
 import { trackEvent } from "@/lib/analytics";
 import { formatWhatsAppBrief, whatsappWithMessage } from "@/lib/whatsapp";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
-import { CheckCircle2, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
-import { useRef, useState } from "react";
 
-type FormValues = {
-  name: string;
-  email: string;
-  challenge: string;
-};
+type Field = "name" | "brief" | "email";
 
-const initialState: FormValues = {
-  name: "",
-  email: "",
-  challenge: "",
-};
-
-const isValidEmail = (value: string) => /\S+@\S+\.\S+/.test(value);
+const isValidEmail = (value: string) => /^\S+@\S+\.\S+$/.test(value);
+const labelClass = "block text-sm font-semibold text-slate-200";
+const { email: contactEmail } = siteContent.contact.channels;
 
 export const FinalCtaSection = () => {
-  const [values, setValues] = useState<FormValues>(initialState);
-  const [status, setStatus] = useState<"idle" | "error">("idle");
-  const [message, setMessage] = useState("");
-  const reduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const formRef = useRef<HTMLDivElement>(null);
-  const sectionInView = useInView(sectionRef, { amount: 0.2 });
-  const shouldAnimate = !reduceMotion && sectionInView;
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState<{ field: Field; text: string } | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const formRotateX = useMotionValue(0);
-  const formRotateY = useMotionValue(0);
-  const formGlowX = useMotionValue(50);
-  const formGlowY = useMotionValue(50);
+  // Antes da hidratação o envio iria para a própria página, com os dados no endereço.
+  useEffect(() => setReady(true), []);
 
-  const smoothFormRotateX = useSpring(formRotateX, { stiffness: 170, damping: 20, mass: 0.45 });
-  const smoothFormRotateY = useSpring(formRotateY, { stiffness: 170, damping: 20, mass: 0.45 });
-  const formGlow = useMotionTemplate`radial-gradient(380px circle at ${formGlowX}% ${formGlowY}%, rgba(151,247,255,0.15), rgba(151,247,255,0) 62%)`;
-
-  const onChange = (field: keyof FormValues, value: string) => {
-    setValues((prev) => ({ ...prev, [field]: value }));
-    if (status === "error") {
-      setStatus("idle");
-      setMessage("");
-    }
+  const fail = (field: Field, text: string) => {
+    setError({ field, text });
+    formRef.current?.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
   };
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    const read = (field: Field) => String(values.get(field) ?? "").trim();
+    const name = read("name");
+    const brief = read("brief");
+    const email = read("email");
 
-    if (!values.name.trim() || !values.email.trim() || !values.challenge.trim()) {
-      setStatus("error");
-      setMessage(siteContent.contact.form.errorRequired);
-      return;
-    }
+    if (!name) return fail("name", "Escreva seu nome.");
+    if (!brief) return fail("brief", "Conte em uma frase o que você precisa.");
+    if (email && !isValidEmail(email)) return fail("email", "Confira o e-mail ou deixe o campo em branco.");
 
-    if (!isValidEmail(values.email)) {
-      setStatus("error");
-      setMessage(siteContent.contact.form.errorEmail);
-      return;
-    }
-
-    const brief = formatWhatsAppBrief({ name: values.name, email: values.email, brief: values.challenge });
     trackEvent("whatsapp_brief_open", { source: "home_form" });
-    window.location.assign(whatsappWithMessage(brief));
+    window.location.assign(whatsappWithMessage(formatWhatsAppBrief({ name, email, brief })));
   };
 
-  const handleFormMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (reduceMotion || !formRef.current) return;
-    const rect = formRef.current.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width;
-    const py = (event.clientY - rect.top) / rect.height;
-    const clampedX = Math.min(Math.max(px, 0), 1);
-    const clampedY = Math.min(Math.max(py, 0), 1);
-
-    formGlowX.set(clampedX * 100);
-    formGlowY.set(clampedY * 100);
-    formRotateX.set((0.5 - clampedY) * 6.6);
-    formRotateY.set((clampedX - 0.5) * 6.6);
-  };
-
-  const resetFormTilt = () => {
-    if (reduceMotion) return;
-    animate(formRotateX, 0, { type: "spring", stiffness: 160, damping: 18 });
-    animate(formRotateY, 0, { type: "spring", stiffness: 160, damping: 18 });
-  };
+  const fieldProps = (field: Field) => ({
+    id: `home-${field}`,
+    name: field,
+    className: "input-dark mt-2 text-base",
+    "aria-invalid": error?.field === field || undefined,
+    "aria-describedby": error?.field === field ? "home-form-error" : undefined,
+  });
 
   return (
-    <section
-      ref={sectionRef}
-      id={siteContent.contact.id}
-      className="section-wrap relative overflow-hidden scroll-mt-24"
-      aria-labelledby="contact-title"
-    >
-      <div className="hero-mesh pointer-events-none absolute inset-0 opacity-20" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(0,224,255,0.12),transparent_52%)]" />
-      <motion.div
-        aria-hidden="true"
-        animate={shouldAnimate ? { x: [0, 18, 0], y: [0, -14, 0], opacity: [0.15, 0.3, 0.15] } : {}}
-        transition={{ repeat: Infinity, duration: 6.2, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-24 top-20 h-72 w-72 rounded-full bg-cyan-200/20 blur-[120px]"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={shouldAnimate ? { x: [0, -14, 0], y: [0, 10, 0], opacity: [0.1, 0.22, 0.1] } : {}}
-        transition={{ repeat: Infinity, duration: 6.8, ease: "easeInOut", delay: 0.4 }}
-        className="pointer-events-none absolute -left-20 bottom-10 h-64 w-64 rounded-full bg-blue-500/20 blur-[130px]"
-      />
-
-      <Container className="relative z-10">
-        <div className="grid gap-12 lg:grid-cols-[1fr_0.92fr] lg:items-center">
-          <div>
-            <h2 id="contact-title" className="font-heading text-4xl font-semibold leading-[1.02] text-white sm:text-5xl lg:text-[3.9rem]">
-              {siteContent.contact.titleLineOne}
-              <span className="accent-text block italic">{siteContent.contact.titleAccent}</span>
-            </h2>
-            <p className="muted-copy mt-5 max-w-xl text-base leading-relaxed sm:text-lg">{siteContent.contact.description}</p>
-
-            <ul className="mt-7 space-y-3">
-              {siteContent.contact.reassurance.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-sm text-slate-200 sm:text-base">
-                  <CheckCircle2 size={16} className="text-cyan-200" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <GradientButton asChild size="large" className="mt-8">
-              <PortfolioQuoteLink source="home_contact" />
-            </GradientButton>
-          </div>
-
-          <motion.div
-            id="formulario-contato"
-            ref={formRef}
-            whileHover={reduceMotion ? {} : { y: -2 }}
-            transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-            className="form-card relative overflow-hidden p-5 sm:p-7"
-            style={
-              reduceMotion
-                ? {}
-                : {
-                    rotateX: smoothFormRotateX,
-                    rotateY: smoothFormRotateY,
-                    transformPerspective: 1200,
-                    transformStyle: "preserve-3d",
-                  }
-            }
-            onMouseMove={handleFormMove}
-            onMouseLeave={resetFormTilt}
-            onBlur={resetFormTilt}
-          >
-            <motion.div
-              aria-hidden="true"
-              animate={shouldAnimate ? { x: [0, 14, 0], opacity: [0.12, 0.28, 0.12] } : {}}
-              transition={{ repeat: Infinity, duration: 5.2, ease: "easeInOut" }}
-              className="pointer-events-none absolute -right-12 top-8 h-36 w-36 rounded-full bg-cyan-200/20 blur-3xl"
-            />
-            <motion.div className="pointer-events-none absolute inset-0" style={{ background: formGlow }} />
-            <form onSubmit={onSubmit} className="space-y-4" noValidate>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                    {siteContent.contact.form.nameLabel}
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    className="input-dark"
-                    value={values.name}
-                    onChange={(event) => onChange("name", event.target.value)}
-                    placeholder={siteContent.contact.form.namePlaceholder}
-                    autoComplete="name"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                    {siteContent.contact.form.emailLabel}
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    className="input-dark"
-                    value={values.email}
-                    onChange={(event) => onChange("email", event.target.value)}
-                    placeholder={siteContent.contact.form.emailPlaceholder}
-                    autoComplete="email"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="challenge" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  {siteContent.contact.form.challengeLabel}
-                </label>
-                <textarea
-                  id="challenge"
-                  className="input-dark min-h-[132px] resize-none"
-                  value={values.challenge}
-                  onChange={(event) => onChange("challenge", event.target.value)}
-                  placeholder={siteContent.contact.form.challengePlaceholder}
-                  required
-                />
-              </div>
-
-              <motion.div whileHover={reduceMotion ? {} : { y: -1, scale: 1.005 }} whileTap={reduceMotion ? {} : { scale: 0.985 }}>
-                <GradientButton type="submit" className="w-full" size="large" >
-                  Continuar no WhatsApp
-                </GradientButton>
-              </motion.div>
-
-              <p className="text-xs text-slate-400">A mensagem abre pronta no WhatsApp. Confira e toque em Enviar.</p>
-
-              {message ? (
-                <p
-                  className="rounded-sm border border-rose-400/35 bg-rose-400/10 px-3 py-2 text-sm text-rose-100"
-                  role="status"
-                  aria-live="polite"
-                >
-                  {message}
-                </p>
-              ) : null}
-            </form>
-
-            <div className="mt-5 grid grid-cols-2 gap-2">
-              <a
-                href={`mailto:${siteContent.contact.channels.email}`}
-                className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/10 bg-[#0c1420] px-2 py-2 text-xs text-slate-300 transition hover:border-cyan-200/35 hover:text-white"
-              >
-                <Mail size={13} /> {siteContent.contact.channels.emailLabel}
-              </a>
-              <a
-                href={`tel:${siteContent.contact.channels.phone.replace(/\s+/g, "")}`}
-                className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/10 bg-[#0c1420] px-2 py-2 text-xs text-slate-300 transition hover:border-cyan-200/35 hover:text-white"
-              >
-                <Phone size={13} /> {siteContent.contact.channels.phoneLabel}
-              </a>
-              <a
-                href={siteContent.contact.channels.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/10 bg-[#0c1420] px-2 py-2 text-xs text-slate-300 transition hover:border-cyan-200/35 hover:text-white"
-              >
-                <MessageCircle size={13} /> {siteContent.contact.channels.whatsappLabel}
-              </a>
-              <a
-                href={siteContent.contact.channels.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/10 bg-[#0c1420] px-2 py-2 text-xs text-slate-300 transition hover:border-cyan-200/35 hover:text-white"
-              >
-                <Instagram size={13} /> {siteContent.contact.channels.instagramLabel}
-              </a>
-            </div>
-          </motion.div>
+    <section id="contato" className="home-final scroll-mt-16 border-t border-white/10 py-12 md:py-24" aria-labelledby="contact-title">
+      <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+        <div>
+          <h2 id="contact-title" className="text-balance text-[clamp(1.8rem,9.2vw,2.25rem)] font-semibold leading-[1.06] text-white sm:text-5xl lg:text-[3.35rem]">
+            Me conte o que está <span className="accent-text italic">dando trabalho</span> na sua empresa.
+          </h2>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
+            Você fala direto comigo. Respondo em até 24h úteis e a conversa inicial é sem compromisso.
+          </p>
+          <GradientButton asChild size="large" className="mt-7 h-[3.25rem] w-full text-base font-bold sm:w-auto">
+            <PortfolioQuoteLink source="home_contact" label="Chamar no WhatsApp" />
+          </GradientButton>
+          <p className="mt-4 text-sm text-slate-400">
+            Prefere e-mail?{" "}
+            <a
+              className="inline-flex min-h-11 items-center text-slate-200 underline decoration-white/30 underline-offset-4 hover:text-white"
+              href={`mailto:${contactEmail}`}
+              onClick={() => trackEvent("contact_click", { channel: "email", source: "home_contact" })}
+            >
+              {contactEmail}
+            </a>
+          </p>
         </div>
+
+        <form
+          id="formulario-contato"
+          ref={formRef}
+          onSubmit={onSubmit}
+          onChange={() => setError(null)}
+          noValidate
+          className="home-form scroll-mt-24 rounded-xl border border-white/[0.12] bg-[#0a111d] p-5 sm:p-7"
+          aria-labelledby="home-form-title"
+        >
+          <h3 id="home-form-title" className="text-xl font-semibold text-white">Ou deixe a mensagem pronta</h3>
+          <fieldset disabled={!ready} className="mt-5 space-y-4">
+            <div>
+              <label htmlFor="home-name" className={labelClass}>Seu nome</label>
+              <input {...fieldProps("name")} type="text" autoComplete="name" maxLength={120} required />
+            </div>
+            <div>
+              <label htmlFor="home-brief" className={labelClass}>O que você precisa?</label>
+              <textarea
+                {...fieldProps("brief")}
+                className="input-dark mt-2 min-h-[7rem] resize-y text-base"
+                placeholder="Ex.: controlar o estoque de duas lojas em um lugar só"
+                maxLength={4000}
+                required
+              />
+            </div>
+            <div>
+              <label htmlFor="home-email" className={labelClass}>E-mail <span className="font-normal text-slate-400">(opcional)</span></label>
+              <input {...fieldProps("email")} type="email" autoComplete="email" maxLength={254} />
+            </div>
+            <GradientButton type="submit" variant="secondary" size="large" className="w-full whitespace-nowrap border-cyan-200/40 px-3 text-cyan-100">
+              <MessageCircle size={18} aria-hidden="true" /> Continuar no WhatsApp
+            </GradientButton>
+          </fieldset>
+          <p id="home-form-error" role="status" className="text-sm text-rose-200 [&:not(:empty)]:mt-4">{error?.text}</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            A mensagem abre pronta no WhatsApp. Confira e toque em Enviar.{" "}
+            <a className="text-slate-300 underline underline-offset-4 hover:text-white" href="/privacidade">Privacidade</a>
+          </p>
+        </form>
       </Container>
     </section>
   );

@@ -22,8 +22,10 @@ export const initAnalytics = () => {
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
-  const gtag = (...args: unknown[]) => {
-    window.dataLayer.push(args);
+  // O gtag.js só processa o objeto `arguments`; um array comum no dataLayer é ignorado.
+  const gtag: NonNullable<Window["gtag"]> = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
   };
 
   window.gtag = gtag;

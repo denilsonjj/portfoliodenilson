@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const useSectionSpy = (sectionIds: string[], rootMargin = "-45% 0px -45% 0px") => {
+export const useSectionSpy = (sectionIds: string[], rootMargin = "-45% 0px -54% 0px") => {
   const [activeSection, setActiveSection] = useState(sectionIds[0] ?? "");
 
   useEffect(() => {
@@ -12,15 +12,14 @@ export const useSectionSpy = (sectionIds: string[], rootMargin = "-45% 0px -45% 
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        // Uma faixa fina no meio da tela: funciona também com seções mais altas que a janela.
+        const visibleEntry = entries.find((entry) => entry.isIntersecting);
 
         if (visibleEntry?.target.id) {
           setActiveSection(visibleEntry.target.id);
         }
       },
-      { rootMargin, threshold: [0.15, 0.3, 0.6] },
+      { rootMargin },
     );
 
     sections.forEach((section) => observer.observe(section));
