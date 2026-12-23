@@ -37,17 +37,28 @@ export const budgetOptions = [
   "Ainda não defini",
 ] as const;
 
-type ProjectVisual = "finance" | "sales" | "logistics" | "planner" | "email" | "support" | "recruiting" | "system" | "labels";
+/** Sites não têm página de serviço própria: apontam para o catálogo. */
+export type ProjectServiceId = ServiceId | typeof webService.id;
+
+export type ProjectImage = { src: string; width: number; height: number; alt: string };
+
+type ProjectVisual = "site" | "finance" | "sales" | "logistics" | "planner" | "email" | "support" | "recruiting" | "system" | "labels";
 
 export type Project = {
   slug: string;
-  service: ServiceId;
+  service: ProjectServiceId;
   category: string;
   title: string;
   searchTitle?: string;
   summary: string;
   stack: readonly string[];
   visual: ProjectVisual;
+  image?: ProjectImage;
+  /** Mesma página aberta no celular. */
+  phone?: ProjectImage;
+  /** Painel desenhado para o site, e não a tela entregue. */
+  illustrated?: boolean;
+  liveUrl?: string;
   challenge: string;
   solution: string;
   result?: string;
@@ -55,6 +66,18 @@ export type Project = {
 };
 
 export const featuredProjects: readonly Project[] = [
+  {
+    slug: "planner-rh-apps-script",
+    service: "automacoes",
+    category: "Automação de RH",
+    title: "Planner de RH com Apps Script",
+    summary: "Planner de RH entregue como planilha automatizada no Google Sheets com Apps Script.",
+    stack: ["Google Sheets", "Apps Script"],
+    visual: "planner",
+    challenge: "Estruturar o planejamento de RH em uma planilha que pudesse incorporar automações à rotina.",
+    solution: "Criação de um planner em Google Sheets com automações em Apps Script. As vagas aparecem por etapa, com avisos do que passou do prazo, e cada alteração é salva na planilha.",
+    image: { src: "/images/projetos/planner-rh.webp", width: 1600, height: 706, alt: "Planner de RH com vagas separadas por etapa, prazos do comitê e avisos de atraso." },
+  },
   {
     slug: "sistema-financeiro-google-sheets",
     service: "sistemas",
@@ -64,7 +87,38 @@ export const featuredProjects: readonly Project[] = [
     stack: ["Google Sheets"],
     visual: "finance",
     challenge: "Organizar o acompanhamento financeiro em uma ferramenta que pudesse fazer parte da rotina de gestão.",
-    solution: "Desenvolvimento de um sistema financeiro gerencial em Google Sheets.",
+    solution: "Desenvolvimento de um sistema financeiro gerencial em Google Sheets, com filtros por período, contas a pagar e a receber, alertas e gráficos em uma tela só.",
+    image: { src: "/images/projetos/gestao-financeira.webp", width: 1400, height: 1039, alt: "Painel financeiro no Google Sheets com filtros, receitas, despesas, contas a receber e a pagar, alertas e gráficos." },
+  },
+  {
+    slug: "site-terra-do-leste",
+    service: "sites",
+    category: "Site",
+    title: "Site Terra do Leste",
+    searchTitle: "Site para criador de cães",
+    summary: "Site para um criador de golden retriever e chihuahua, com filhotes disponíveis, matrizes e contato direto pelo WhatsApp.",
+    stack: [],
+    visual: "site",
+    challenge: "Apresentar a criação e os filhotes disponíveis em um lugar só, com caminho curto até a conversa.",
+    solution: "Desenvolvimento de um site com páginas para filhotes disponíveis e para matrizes e padreadores, adaptado ao celular e com botão de WhatsApp.",
+    image: { src: "/images/projetos/terra-do-leste.webp", width: 1200, height: 750, alt: "Página inicial do site Terra do Leste Kennel, com foto de dois filhotes de golden retriever." },
+    phone: { src: "/images/projetos/terra-do-leste-celular.webp", width: 390, height: 844, alt: "O site Terra do Leste aberto no celular." },
+    liveUrl: "https://canilterradoleste.com.br",
+  },
+  {
+    slug: "site-dani-therapies",
+    service: "sites",
+    category: "Site multilíngue",
+    title: "Site Dani Therapies",
+    searchTitle: "Site multilíngue em quatro idiomas",
+    summary: "Site em português, inglês, espanhol e holandês para apresentar sessões e cursos online.",
+    stack: [],
+    visual: "site",
+    challenge: "Atender pessoas que falam idiomas diferentes sem manter um site separado para cada idioma.",
+    solution: "Desenvolvimento de um site com sessões, cursos, blog e contato em quatro idiomas. O visitante troca o idioma no topo e cada versão tem endereço próprio.",
+    image: { src: "/images/projetos/dani-therapies.webp", width: 1200, height: 750, alt: "Página inicial do site Dani Therapies em português, com menu, seletor de idioma e botão para agendar consulta." },
+    phone: { src: "/images/projetos/dani-therapies-celular.webp", width: 390, height: 844, alt: "O site Dani Therapies em inglês, aberto no celular." },
+    liveUrl: "https://danitherapies.com/pt",
   },
   {
     slug: "dashboards-revenda-ambev",
@@ -77,17 +131,8 @@ export const featuredProjects: readonly Project[] = [
     visual: "logistics",
     challenge: "Dar à equipe da revenda uma visão dos indicadores usados no acompanhamento da operação logística.",
     solution: "Desenvolvimento de um dashboard de gestão logística para a rotina de acompanhamento da revenda Ambev.",
-  },
-  {
-    slug: "planner-rh-apps-script",
-    service: "automacoes",
-    category: "Automação de RH",
-    title: "Planner de RH com Apps Script",
-    summary: "Planner de RH entregue como planilha automatizada no Google Sheets com Apps Script.",
-    stack: ["Google Sheets", "Apps Script"],
-    visual: "planner",
-    challenge: "Estruturar o planejamento de RH em uma planilha que pudesse incorporar automações à rotina.",
-    solution: "Criação de um planner em Google Sheets com automações implementadas em Apps Script.",
+    image: { src: "/images/projetos/logistica-ambev.webp", width: 1200, height: 772, alt: "Painel logístico com entregas do dia, prazo, devoluções e andamento por rota." },
+    illustrated: true,
   },
   {
     slug: "automacao-emails-vagas",
@@ -100,6 +145,20 @@ export const featuredProjects: readonly Project[] = [
     visual: "email",
     challenge: "Usar os dados de uma planilha para acionar comunicações por e-mail. Neste projeto, a fonte era uma planilha de vagas.",
     solution: "Implementação de um fluxo que lê os registros e automatiza o envio dos e-mails correspondentes.",
+  },
+  {
+    slug: "financeiro-escritorio-advocacia",
+    service: "sistemas",
+    category: "Gestão financeira",
+    title: "Solução financeira para escritório de advocacia",
+    summary: "Ferramenta de gestão desenvolvida para organizar a rotina financeira de um escritório de advocacia.",
+    stack: [],
+    visual: "finance",
+    challenge: "Honorário parcelado, custas adiantadas e despesa fixa se misturam, e fica difícil saber o que cada mês realmente deixou.",
+    solution: "Desenvolvimento de uma ferramenta de gestão financeira para a rotina do escritório.",
+    image: { src: "/images/projetos/financeiro-advocacia.webp", width: 1000, height: 771, alt: "Painel de fluxo de caixa com saldo do mês, entradas, saídas e lançamentos do escritório." },
+    illustrated: true,
+    review: { quote: "Resolveu meu gargalo em relação a gestão financeira com o aplicativo/planilha desenvolvida por ele.", rating: 5 },
   },
   {
     slug: "sistema-assistencia-tecnica",
@@ -158,18 +217,6 @@ export const pastProjects: readonly Project[] = [
     summary: "Um painel em Excel para comparar resultados que antes estavam espalhados em planilhas.",
     stack: ["Excel"],
     visual: "sales",
-  },
-  {
-    slug: "financeiro-escritorio-advocacia",
-    service: "sistemas",
-    category: "Gestão financeira",
-    title: "Solução financeira para escritório de advocacia",
-    summary: "Ferramenta de gestão desenvolvida para organizar a rotina financeira de um escritório de advocacia.",
-    stack: [],
-    visual: "finance",
-    challenge: "Resolver um gargalo na gestão financeira do escritório.",
-    solution: "Desenvolvimento de uma ferramenta de gestão financeira para a rotina do escritório.",
-    review: { quote: "Resolveu meu gargalo em relação a gestão financeira com o aplicativo/planilha desenvolvida por ele.", rating: 5 },
   },
   {
     slug: "dashboard-vendas-power-bi",

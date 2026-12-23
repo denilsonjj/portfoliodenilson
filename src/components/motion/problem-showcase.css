@@ -638,6 +638,11 @@
   .problem-showcase .ps-markers button:hover::before { background: var(--ice) }
   .problem-showcase .ps-track { bottom: auto; top: 0 }
 }
+/* Nos celulares comuns o texto cabe em duas linhas: menos espaço vazio antes dos marcadores. */
+@container showcase (min-width: 340px) and (max-width: 779px) {
+  .problem-showcase[data-ready] .ps-list { height: 154px }
+}
+
 @container stage (max-width: 440px) {
   .problem-showcase .ps-label { gap: .4em }
   .problem-showcase .ps-inventory { width: 38%; left: 5%; gap: 3% }

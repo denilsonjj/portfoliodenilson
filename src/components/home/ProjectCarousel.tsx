@@ -44,28 +44,37 @@ const SlideStage = ({ project, preload }: { project: CarouselProject; preload: b
     );
   }
 
-  const { src, width, height, alt, windowLabel } = project.image;
+  const { image, phone } = project.project;
+  if (!image) return null;
+  const { alt, ...file } = image;
 
   if (project.kind === "site") {
     return (
       <div className="relative w-full px-4 pb-6 pt-4 sm:px-8">
-        <Window label={windowLabel} className="mr-[13%]">
-          <img {...imageProps} src={src} width={width} height={height} alt={alt} className="block h-auto w-full" />
+        <Window label={project.windowLabel} className="mr-[13%]">
+          <img {...imageProps} {...file} alt={alt} className="block h-auto w-full" />
         </Window>
-        <div className="absolute bottom-2 right-4 w-[23%] overflow-hidden rounded-[0.7rem] border-[3px] border-[#1c2a3d] bg-[#101a29] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.95)] sm:right-8 sm:w-[21%] sm:rounded-[1.1rem] sm:border-4">
-          <img {...imageProps} src={project.phone.src} width={project.phone.width} height={project.phone.height} alt={project.phone.alt} className="block h-auto w-full" />
-        </div>
+        {phone ? (
+          <div className="absolute bottom-2 right-4 w-[25%] overflow-hidden rounded-[0.7rem] border-[3px] border-[#1c2a3d] bg-[#101a29] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.95)] sm:right-8 sm:w-[21%] sm:rounded-[1.1rem] sm:border-4">
+            <img {...imageProps} src={phone.src} width={phone.width} height={phone.height} alt={phone.alt} className="block h-auto w-full" />
+          </div>
+        ) : null}
       </div>
     );
   }
 
-  return project.kind === "crop" ? (
-    <Window label={windowLabel} className="ml-4 w-full self-end rounded-b-none rounded-r-none border-b-0 border-r-0 sm:ml-8">
-      <img {...imageProps} src={src} width={width} height={height} alt={alt} className="block h-[13.5rem] w-full object-cover object-left-top sm:h-[21rem] lg:h-[22rem]" />
+  // No celular as telas entram ampliadas e cortadas à direita, para o texto delas continuar legível.
+  return project.kind === "planner" ? (
+    <Window label={project.windowLabel} className="ml-4 w-full self-end rounded-b-none rounded-r-none border-b-0 border-r-0 sm:ml-8">
+      <div className="h-[16.5rem] overflow-hidden sm:h-[21rem] lg:h-[22rem]">
+        <img {...imageProps} {...file} alt={alt} className="block h-auto w-[45rem] max-w-none -translate-x-[6.7rem] sm:w-full sm:min-w-[50rem] sm:translate-x-0" />
+      </div>
     </Window>
   ) : (
-    <Window label={windowLabel} className="mx-4 w-full max-w-[32rem] sm:mx-8">
-      <img {...imageProps} src={src} width={width} height={height} alt={alt} className="block h-auto w-full" />
+    <Window label={project.windowLabel} className="ml-4 w-full self-end rounded-b-none rounded-r-none border-b-0 border-r-0 sm:mx-8 sm:max-w-[31rem] sm:self-center sm:rounded-[0.6rem] sm:border">
+      <div className="h-[16.5rem] overflow-hidden sm:h-auto">
+        <img {...imageProps} {...file} alt={alt} className="block h-auto w-[34rem] max-w-none sm:w-full" />
+      </div>
     </Window>
   );
 };
@@ -86,27 +95,26 @@ const Slide = ({ item, preload }: { item: CarouselProject; preload: boolean }) =
           <GradientButton asChild className="h-12 px-6">
             <PortfolioQuoteLink
               source="home_case"
-              context={item.project ? { project: item.project } : undefined}
+              context={{ project: item.project }}
               message={item.message}
               label={<span>Quero algo parecido{context}</span>}
             />
           </GradientButton>
-          {item.project ? (
-            <ArrowLink href={projectPath(item.project)} onClick={() => trackEvent("case_open", { project: item.project?.slug, source: "home_case" })}>
-              <span>Ver projeto{context}</span>
-            </ArrowLink>
-          ) : null}
-          {item.liveUrl ? (
+          {item.project.liveUrl ? (
             <a
-              href={item.liveUrl}
+              href={item.project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-cyan-200 underline-offset-4 transition-colors duration-300 hover:text-white hover:underline"
-              onClick={() => trackEvent("case_open", { project: item.name, source: "home_case" })}
+              onClick={() => trackEvent("case_open", { project: item.project.slug, source: "home_case" })}
             >
-              Ver o site no ar <ArrowUpRight size={16} aria-hidden="true" />
+              <span>Ver o site no ar{context}</span> <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-          ) : null}
+          ) : (
+            <ArrowLink href={projectPath(item.project)} onClick={() => trackEvent("case_open", { project: item.project.slug, source: "home_case" })}>
+              <span>Ver projeto{context}</span>
+            </ArrowLink>
+          )}
         </div>
       </div>
     </div>
@@ -203,8 +211,7 @@ export const ProjectCarousel = () => {
       >
         {carouselProjects.map((item, slide) => {
           const leaving = slide === previous && slide !== index;
-          // No salto de dois pelos marcadores, o novo entra pela direita e o antigo sai pela esquerda.
-          const offset = leaving && offsetFrom(slide, index) === 2 ? -2 : offsetFrom(slide, index);
+          const offset = offsetFrom(slide, index);
           // Durante a troca, só os dois slides envolvidos se movem à vista. Os outros mudam de lado sem cruzar a tela.
           const jumps = index !== previous && slide !== index && !leaving;
           return (
@@ -235,12 +242,12 @@ export const ProjectCarousel = () => {
             <button
               key={item.name}
               type="button"
-              className="group grid h-11 min-w-11 place-items-center"
+              className="group grid h-11 min-w-8 place-items-center sm:min-w-11"
               aria-label={`Mostrar projeto ${slide + 1} de ${count}: ${item.name}`}
               aria-current={slide === index || undefined}
               onClick={() => select(slide, "marker")}
             >
-              <span className={cn("home-carousel-marker", slide === index ? "w-10 bg-white/25" : "w-5 bg-white/25 group-hover:bg-white/50")}>
+              <span className={cn("home-carousel-marker", slide === index ? "w-8 bg-white/25 sm:w-10" : "w-5 bg-white/25 group-hover:bg-white/50")}>
                 {slide === index ? <span key={turn} className="home-carousel-progress" onAnimationEnd={() => goTo(index + 1)} /> : null}
               </span>
             </button>

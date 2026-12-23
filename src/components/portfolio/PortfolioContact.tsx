@@ -21,15 +21,14 @@ export const PortfolioContact = ({ service, setService }: { service: ContactInte
     if (isPreview === null) return;
     const values = new FormData(event.currentTarget);
     const name = String(values.get("name") ?? "").trim();
-    const email = String(values.get("email") ?? "").trim();
     const brief = String(values.get("message") ?? "").trim();
     const budget = budgetOptions.find((option) => option === values.get("budget"));
     const serviceName = contactInterests.find((item) => item.id === service)?.title;
-    if (!name || !email || brief.length < 10) {
-      setError("Informe seu nome, e-mail e descreva o projeto em pelo menos 10 caracteres.");
+    if (!name || brief.length < 10) {
+      setError("Informe seu nome e descreva o projeto em pelo menos 10 caracteres.");
       return;
     }
-    const message = formatWhatsAppBrief({ name, email, brief, budget, service: serviceName });
+    const message = formatWhatsAppBrief({ name, brief, budget, service: serviceName });
     if (isPreview) {
       setPreview(message);
       return;
@@ -61,10 +60,7 @@ export const PortfolioContact = ({ service, setService }: { service: ContactInte
         <form id="formulario-contato" className="portfolio-form" onSubmit={onSubmit} onChange={() => { setError(""); setPreview(""); }}>
           <div className="portfolio-form-top"><h3>Conte sobre seu projeto</h3>{isPreview && <p>Prévia local · mensagem simulada</p>}</div>
           <fieldset disabled={isPreview === null}>
-            <div className="portfolio-fields">
-              <label>Seu nome<input name="name" autoComplete="name" placeholder="Como posso te chamar?" maxLength={120} required /></label>
-              <label>Seu e-mail<input name="email" type="email" autoComplete="email" placeholder="voce@exemplo.com" maxLength={254} required /></label>
-            </div>
+            <label>Seu nome<input name="name" autoComplete="name" placeholder="Como posso te chamar?" maxLength={120} required /></label>
             <div className="grid gap-4 sm:grid-cols-2">
               <label>O que você procura?
                 <select name="service" value={service} onChange={(event) => setService(event.target.value as ContactInterestId | "")}>

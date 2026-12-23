@@ -1,7 +1,17 @@
 import { BarChart3, CalendarDays, Database, FileSpreadsheet, FileText, Globe2, LayoutGrid, Mail, Tag, Truck, Workflow } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 
-export const ProjectVisual = ({ project }: { project: Project }) => (
+const ProjectScreen = ({ project: { image, phone, visual, liveUrl, category } }: { project: Project }) => image ? (
+  <div className={`project-visual project-visual-screen visual-${visual}`}>
+    <div className="project-window">
+      <div className="project-window-bar"><i /><i /><i /><span>{liveUrl ? new URL(liveUrl).hostname : category}</span></div>
+      <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
+    </div>
+    {phone && <img className="project-phone" src={phone.src} width={phone.width} height={phone.height} alt={phone.alt} loading="lazy" decoding="async" />}
+  </div>
+) : null;
+
+export const ProjectVisual = ({ project }: { project: Project }) => project.image ? <ProjectScreen project={project} /> : (
   <div className={`project-visual visual-${project.visual}`} aria-hidden="true">
     <div className="project-window">
       <div className="project-window-bar">

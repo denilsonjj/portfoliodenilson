@@ -51,8 +51,6 @@ type ServiceCategory = {
 
 type FormValues = {
   name: string;
-  email: string;
-  whatsapp: string;
   service: string;
   packageName: string;
   budget: string;
@@ -252,8 +250,6 @@ const deadlineOptions = ["Urgente", "Até 7 dias", "Até 15 dias", "Até 30 dias
 
 const initialValues: FormValues = {
   name: "",
-  email: "",
-  whatsapp: "",
   service: "",
   packageName: "",
   budget: "",
@@ -261,7 +257,6 @@ const initialValues: FormValues = {
   brief: "",
 };
 
-const isValidEmail = (value: string) => /^\S+@\S+\.\S+$/.test(value);
 const packageBrief = (service: string, packageName: string) => `Tenho interesse no pacote ${packageName} de ${service}.`;
 
 const buildWhatsAppUrl = (values: Pick<FormValues, "service" | "packageName" | "brief">) => {
@@ -326,17 +321,12 @@ const ServicesPage = () => {
     event.preventDefault();
     if (isPreview === null) return;
 
-    if (!values.name.trim() || !values.email.trim() || !values.whatsapp.trim() || !values.brief.trim()) {
-      setError("Preencha nome, e-mail, WhatsApp e um resumo do projeto.");
+    if (!values.name.trim() || !values.brief.trim()) {
+      setError("Preencha seu nome e um resumo do projeto.");
       return;
     }
 
-    if (!isValidEmail(values.email.trim())) {
-      setError("Informe um e-mail válido.");
-      return;
-    }
-
-    const message = formatWhatsAppBrief({ ...values, phone: values.whatsapp });
+    const message = formatWhatsAppBrief(values);
     if (isPreview) {
       setPreview(message);
       return;
@@ -660,12 +650,12 @@ const ServicesPage = () => {
               <span className="section-badge">COMO FUNCIONA</span>
               <h2 id="flow-title" className="headline-lg mt-4 text-white">Venda simples, entrega responsável</h2>
               <p className="muted-copy mt-4 text-sm leading-relaxed sm:text-base">
-                A página facilita a decisão do cliente, mas o escopo continua passando por validação técnica antes de virar cobrança.
+                Você compara os pacotes com calma. Eu confirmo o escopo com você antes de qualquer cobrança.
               </p>
             </div>
             <div className="mt-12 grid gap-5 md:grid-cols-4">
               {[
-                ["Escolha", "O cliente compara pacotes e identifica o ponto de partida."],
+                ["Escolha", "Você escolhe o pacote mais próximo do que precisa."],
                 ["Briefing", "Você envia o contexto do projeto em poucas perguntas objetivas."],
                 ["Alinhamento", "A conversa continua no WhatsApp para confirmar escopo, prazo e prioridade."],
                 ["Proposta", "Depois do escopo validado, você recebe a melhor forma de contratação."],
@@ -714,35 +704,6 @@ const ServicesPage = () => {
                       placeholder="Seu nome completo"
                       autoComplete="name"
                       maxLength={120}
-                      required
-                    />
-                  </label>
-                  <label className="space-y-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">E-mail</span>
-                    <input
-                      className="input-dark"
-                      type="email"
-                      value={values.email}
-                      onChange={(event) => setField("email", event.target.value)}
-                      placeholder="nome@empresa.com"
-                      autoComplete="email"
-                      maxLength={254}
-                      required
-                    />
-                  </label>
-                </div>
-
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <label className="space-y-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">WhatsApp</span>
-                    <input
-                      className="input-dark"
-                      type="tel"
-                      value={values.whatsapp}
-                      onChange={(event) => setField("whatsapp", event.target.value)}
-                      placeholder="(81) 99999-9999"
-                      autoComplete="tel"
-                      maxLength={40}
                       required
                     />
                   </label>

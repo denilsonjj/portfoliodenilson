@@ -15,75 +15,40 @@ export const homeNav = [
   { id: "portfolio", label: "Portfólio", href: "/portfolio" },
 ] as const;
 
-// Títulos na linguagem do cliente. O texto descreve só o que está em portfolio.ts ou aparece na tela real.
-export const homeCases = {
-  logistics: {
-    project: findProject("dashboards-revenda-ambev"),
-    title: "A logística de uma revenda Ambev em um só painel",
-    tool: "Dashboard",
-    text: ["Painel com os indicadores que a equipe da revenda usa para acompanhar a operação logística."],
-  },
-  finance: {
-    project: findProject("financeiro-escritorio-advocacia"),
-    title: "Quanto sobrou no mês do escritório de advocacia?",
-    tool: "Ferramenta de gestão",
-    text: [
-      "Honorário parcelado, custas adiantadas e despesa fixa se misturam. Fica difícil saber o que cada mês realmente deixou.",
-      "Para um escritório, desenvolvi uma ferramenta de gestão financeira feita para a rotina dele.",
-    ],
-  },
-};
-
-export type HomeCase = (typeof homeCases)[keyof typeof homeCases];
-
-type ProjectImage = { src: string; width: number; height: number; alt: string };
-
 export type CarouselProject = {
   name: string;
   title: string;
   delivered: string;
   tool: string;
-  project?: Project;
+  project: Project;
   message?: string;
-  liveUrl?: string;
 } & (
-  | { kind: "crop" | "whole"; image: ProjectImage & { windowLabel: string } }
-  | { kind: "site"; image: ProjectImage & { windowLabel: string }; phone: ProjectImage }
+  | { kind: "planner" | "sheet"; windowLabel: string }
+  | { kind: "site"; windowLabel: string }
   | { kind: "quote"; quote: string }
 );
 
 const technicalSupport = findProject("sistema-assistencia-tecnica");
 
+// Títulos na linguagem do cliente. Nas telas de planner e financeiro, nomes e valores são de exemplo para preservar os clientes.
 export const carouselProjects: readonly CarouselProject[] = [
   {
-    kind: "crop",
+    kind: "planner",
     name: "Planner de RH",
     title: "Em que etapa cada vaga parou?",
     delivered: "Um planner que mostra as vagas por etapa, avisa o que passou do prazo e salva tudo na planilha do RH.",
     tool: "Google Sheets e Apps Script",
     project: findProject("planner-rh-apps-script"),
-    image: {
-      src: "/images/projetos/planner-rh.webp",
-      width: 1024,
-      height: 452,
-      alt: "Planner de RH com vagas separadas por etapa e avisos de prazo. Os nomes e números de requisição estão borrados.",
-      windowLabel: "Planner por status",
-    },
+    windowLabel: "Planner por status",
   },
   {
-    kind: "whole",
+    kind: "sheet",
     name: "Sistema financeiro no Google Sheets",
     title: "Quanto entrou, quanto saiu e o que venceu?",
     delivered: "Um sistema financeiro dentro do Google Sheets, com filtros, contas a pagar e a receber e alertas em uma tela só.",
     tool: "Google Sheets",
     project: findProject("sistema-financeiro-google-sheets"),
-    image: {
-      src: "/images/projetos/gestao-financeira.webp",
-      width: 641,
-      height: 428,
-      alt: "Painel financeiro no Google Sheets com filtros, valores recebidos e pagos, indicadores de venda e alertas. Os valores do cliente estão borrados.",
-      windowLabel: "Gestão financeira e gerencial",
-    },
+    windowLabel: "Gestão financeira e gerencial",
   },
   {
     kind: "site",
@@ -92,15 +57,18 @@ export const carouselProjects: readonly CarouselProject[] = [
     delivered: "Um site para um criador de cães, com filhotes disponíveis, matrizes e contato direto pelo WhatsApp.",
     tool: "Site",
     message: "Olá, Denilson! Vi o site Terra do Leste no seu portfólio e quero um site para o meu negócio. Podemos conversar sobre um orçamento?",
-    liveUrl: "https://canilterradoleste.com.br",
-    image: {
-      src: "/images/projetos/terra-do-leste.webp",
-      width: 1200,
-      height: 750,
-      alt: "Página inicial do site Terra do Leste Kennel, com foto de dois filhotes de golden retriever.",
-      windowLabel: "canilterradoleste.com.br",
-    },
-    phone: { src: "/images/projetos/terra-do-leste-celular.webp", width: 390, height: 844, alt: "O mesmo site aberto no celular." },
+    project: findProject("site-terra-do-leste"),
+    windowLabel: "canilterradoleste.com.br",
+  },
+  {
+    kind: "site",
+    name: "Site Dani Therapies",
+    title: "Seus clientes falam mais de um idioma?",
+    delivered: "Um site em português, inglês, espanhol e holandês, com sessões, cursos e contato em cada idioma.",
+    tool: "Site multilíngue",
+    message: "Olá, Denilson! Vi o site Dani Therapies no seu portfólio e quero um site em mais de um idioma. Podemos conversar sobre um orçamento?",
+    project: findProject("site-dani-therapies"),
+    windowLabel: "danitherapies.com",
   },
   {
     kind: "quote",
